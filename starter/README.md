@@ -7,10 +7,11 @@
 
 ## 一覧
 
-| スターター                                                          | 元のテンプレート                                | 題材                                                                                             |
-| ------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [decisions-web-service](decisions-web-service/STARTER.md)           | [core/decisions](../core/decisions)             | タスクボード Web サービスの API で、設計判断8件（置き換え・不採用・提案中を含む）                |
-| [knowledge-vault-daily-life](knowledge-vault-daily-life/STARTER.md) | [core/knowledge-vault](../core/knowledge-vault) | 架空の人物の日常生活の記録を約1年分（近況・古い記録の要約・やめたことの台帳・area での絞り込み） |
+| スターター                                                                  | 元のテンプレート                                | 題材                                                                                             |
+| --------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [decisions-web-service](decisions-web-service/STARTER.md)                   | [core/decisions](../core/decisions)             | タスクボード Web サービスの API で、設計判断8件（置き換え・不採用・提案中を含む）                |
+| [knowledge-vault-daily-life](knowledge-vault-daily-life/STARTER.md)         | [core/knowledge-vault](../core/knowledge-vault) | 架空の人物の日常生活の記録を約1年分（近況・古い記録の要約・やめたことの台帳・area での絞り込み） |
+| [spoken-script-personal-podcast](spoken-script-personal-podcast/STARTER.md) | [core/spoken-script](../core/spoken-script)     | 就寝前の個人用ポッドキャスト。シリーズ別の設定、独り語りと対話の台本、音声化への受け渡し         |
 
 ## 構成
 

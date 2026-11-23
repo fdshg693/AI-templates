@@ -20,11 +20,13 @@ AIコーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に作
 - [repo-plans/](core/repo-plans) — 新規リポジトリを立ち上げるための計画運用。仕様・技術選定 → 最小実装 → 土台整備の3フェーズで進める。計画の書式（`guides/plan-format.md`）と整合性チェック用スクリプト（`lint_repo_plans.py`）を含む。
 - [practice-review/](core/practice-review) — 外部の練習相手（ChatGPT など）との練習セッションのエクスポートを取り込み、未レビュー分だけをレビューしてフィードバック・まとめ・次の題材を出す運用（主な用途は外国語会話の練習）。セッションの `unreviewed` / `reviewed`、出力の `current` / `superseded` と状態バナー・自動生成のダッシュボード、検査・運用スクリプト（`lint_practice_review.py` / `practice.py`）を含む。
 - [threads/](core/threads) — 複数プランにまたがる大規模な変更を「スレッド」単位で束ねるテンプレート。所属プラン・予定順・実行中に判明した事実・仕様変更・手戻りの経緯を記録し、プラン ⇔ スレッドの双方向の関連付けを `lint_threads.py` で検査する。plans は `core/threads/planning` への Junction（POSIX ではシンボリックリンク、コミットしない）で取り込んでおり正本は `core/plans`。clone 後に `uv run core/threads/link_plans.py` を1回実行する。
+- [spoken-script/](core/spoken-script) — 独り語りや対談を Markdown で保存する読み上げ台本テンプレート。雛形、任意のコレクション所属の検証、音声化に渡す話者・発話の JSON 抽出を含む。
 
 ### starter の中身
 
 - [decisions-web-service/](starter/decisions-web-service) — `core/decisions` を Web サービスの API リポジトリに導入した例。置き換えの連鎖・複数判断の一括置き換え・不採用・提案中を含む。core との同期と lint は `starter/check_starters.py` で検査。
 - [knowledge-vault-daily-life/](starter/knowledge-vault-daily-life) — `core/knowledge-vault` を架空の人物の日常生活の記録に導入した例。最近の出来事・古いイベントログの要約（digests）・やめたことの台帳・profile への昇格・area での絞り込みを含む。
+- [spoken-script-personal-podcast/](starter/spoken-script-personal-podcast) — 自然の独り語りと暮らしの文化を語る対話を、シリーズ別に蓄積する就寝前のポッドキャスト。
 
 ## 使い方
 
