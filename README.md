@@ -14,6 +14,7 @@ AIコーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に作
 ### core の中身
 
 - [learning-template/](core/learning-template) — 学習用リポジトリのテンプレート。学習方法をリポジトリ構造とAI向け指示ファイルで強制する。考え方（`guides/`）、コピー先と同じ構造の参考パターン（`references/`）、移植後の検査スクリプト（`lint_learning_repo.py`）で構成。
+- [applied-quiz/](core/applied-quiz) — 複数の部分が同時に動いて、はじめて意味があるまとまりを、解く・読む・組み立てる・部品を掘る、の4活動で学ぶテンプレート。単一概念の学習リポジトリ全体の形は learning-template が担当する。書式（`guides/`）、記入例（`references/`）、検査（`lint_applied_quiz.py`）で構成。
 - [plans/](core/plans) — 既存コードベースに機能を追加する際のプラン運用。書式・`status`・依存関係・スナップショット、整合性チェック用スクリプト（`lint_plans.py` / `snapshot_plan.py`）を含む。
 - [knowledge-vault/](core/knowledge-vault) — 調べて・比べて・判断していく活動の記録を、長期間・大量になっても AI と人間が使える状態に保つ情報集約テンプレート。frontmatter 付き Markdown を正本にし、スキーマ（`schema.py`）・検証・自動生成のダッシュボード・SQLite 全文検索索引・重複チェック・見送り台帳への圧縮を組み合わせる。考え方（`guides/`）と、コピー先と同じ構造の実例一式（`references/`、検証は `references/tools/vault/validate.py`）で構成。
 - [decisions/](core/decisions) — 設計判断を1判断＝1ファイルで残す最小テンプレート（ADR）。`status`（proposed / accepted / rejected / superseded）と置き換え関係の整合を `lint_decisions.py` で検査する。
