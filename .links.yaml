@@ -9,6 +9,9 @@ links:
   - path: .claude/skills/committing
     target: maintenance/plugin/skills/committing
     why: commit procedure and lefthook wrapper (two-step submodule commit)
+  - path: .agents/skills
+    target: templates/.claude/skills
+    why: share the same project skills with Codex and Claude Code
   - path: _umbrella/maintenance-docs
     target: maintenance/docs
     why: repository conventions (repo-layout.md decides what belongs in templates/)
