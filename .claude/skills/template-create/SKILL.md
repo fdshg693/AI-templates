@@ -4,7 +4,7 @@ description: core/ 配下に新しいテンプレートフォルダ（plans, rep
 meta:
   tag: []
   description: no description
-  version: 1.0.2
+  version: 1.0.3
 ---
 
 # template-create
@@ -78,7 +78,7 @@ AGENTS.md・CLAUDE.md・README.md・`guides/<scene>.md`・`references/example.md
 
 - **AGENTS.md**: 目的1〜2文 → 「場面 → 読むファイル」表（全ガイドにリンク）→ 不変条件（各1行＋正本へのリンク）→ サンプル表（成果物 → reference）→ 「このテンプレートを編集するとき」節（正本の位置、プレースホルダ記法、同時に更新すべき組（ガイドの表 ⇔ lint の定数）、lint コマンド）。背景・経緯は README へ。
 - 全ファイルが AGENTS.md から2ホップ以内で届くようにする。
-- **README.md**: 何のテンプレートか・対象・含まれるもの → 導入手順（コピーするものの表、リネーム・置換するプレースホルダ、ルートの指示ファイルへの1行追加、導入直後の lint 実行）→ 同梱スクリプトのコマンド。エージェント向けルールは書かず AGENTS.md にリンクする。
+- **README.md**: 何のテンプレートか・対象・含まれるもの → `## 前提と限界` → 導入手順（コピーするものの表、リネーム・置換するプレースホルダ、ルートの指示ファイルへの1行追加、導入直後の lint 実行）→ 同梱スクリプトのコマンド。前提と限界の書き方は [core/AGENTS.md](../../../core/AGENTS.md) に従う。エージェント向けルールはそのテンプレートの AGENTS.md にリンクする。
 - AGENTS.md 内のコマンドはコピー先のパス（`uv run <name>/lint_<snake>.py <name>`）、「このテンプレートを編集するとき」節はテンプレート置き場のパス（`core/<name>/...`）で書き、どちら向けか分かるようにする。
 
 ### 7. 検証する
@@ -92,12 +92,11 @@ uv run .claude/skills/template-review/scripts/inspect_template.py core/<name>
 
 inspect の結果で次がすべて満たされるまで直す: リンク切れ・フォルダ外リンク0、到達不能ファイル0、常時ロード150行以内、`TODO:` 0、reference の近似重複は意図したものだけ。
 
-最後に template-review の手順3（典型タスクを1つ想定し、AGENTS.md からリンクを辿って必要なファイルだけ読む）を自分で行い、着手できることを確かめる。C・B が残れば直す。
+template-review の手順3（典型タスクを1つ想定し、AGENTS.md からリンクを辿って必要なファイルだけ読む）を自分で行い、着手できることを確かめる。手順8で選び方ガイドに登録したあと、リポジトリルートで `uv run core/check_readmes.py` を実行する。C・B が残れば直す。
 
 ### 8. 登録する
 
-- [core/README.md の一覧](../../../core/README.md#一覧)に1行足す。
-- 既存テンプレートとの境界がある場合は、相手の README にも「〜は別テンプレート `<name>` で扱う」と1行足す。
+- [選び方ガイド](../../../core/README.md#一覧)の「場面から選ぶ」と該当する系統表に1行ずつ足し、必要に応じて「系統をまたぐ使い分け」に線引きを追記する。書く場所は [core/AGENTS.md](../../../core/AGENTS.md) に従う。
 - 成果物が積み重なった状態の例が要るなら、`references/` を増やさずに `starter/<name>-<題材>/` にスターターを作る。作り方とルールは [starter/AGENTS.md](../../../starter/AGENTS.md)。作ったら `uv run starter/check_starters.py` を通す。
 
 ## 報告
