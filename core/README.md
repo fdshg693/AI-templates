@@ -6,15 +6,58 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 
 ## 一覧
 
-- [learning-template/](learning-template) — 学習用リポジトリのテンプレート。学習方法をリポジトリ構造とAI向け指示ファイルで強制する。考え方（`guides/`）、コピー先と同じ構造の参考パターン（`references/`）、移植後の検査スクリプト（`lint_learning_repo.py`）で構成。
-- [applied-quiz/](applied-quiz) — 複数の部分が同時に動いて、はじめて意味があるまとまりを、解く・読む・組み立てる・部品を掘る、の4活動で学ぶテンプレート。単一概念の学習リポジトリ全体の形は learning-template が担当する。書式（`guides/`）、記入例（`references/`）、検査（`lint_applied_quiz.py`）で構成。
-- [plans/](plans) — 既存コードベースに機能を追加する際のプラン運用。書式・`status`・依存関係・スナップショット、整合性チェック用スクリプト（`lint_plans.py` / `snapshot_plan.py`）を含む。
-- [knowledge-vault/](knowledge-vault) — 調べて・比べて・判断していく活動の記録を、長期間・大量になっても AI と人間が使える状態に保つ情報集約テンプレート。frontmatter 付き Markdown を正本にし、スキーマ（`schema.py`）・検証・自動生成のダッシュボード・SQLite 全文検索索引・重複チェック・見送り台帳への圧縮を組み合わせる。考え方（`guides/`）と、コピー先と同じ構造の実例一式（`references/`、検証は `references/tools/vault/validate.py`）で構成。
-- [decisions/](decisions) — 設計判断を1判断＝1ファイルで残す最小テンプレート（ADR）。`status`（proposed / accepted / rejected / superseded）と置き換え関係の整合を `lint_decisions.py` で検査する。
-- [repo-plans/](repo-plans) — 新規リポジトリを立ち上げるための計画運用。仕様・技術選定 → 最小実装 → 土台整備の3フェーズで進める。計画の書式（`guides/plan-format.md`）と整合性チェック用スクリプト（`lint_repo_plans.py`）を含む。
-- [practice-review/](practice-review) — 外部の練習相手（ChatGPT など）との練習セッションのエクスポートを取り込み、未レビュー分だけをレビューしてフィードバック・まとめ・次の題材を出す運用（主な用途は外国語会話の練習）。セッションの `unreviewed` / `reviewed`、出力の `current` / `superseded` と状態バナー・自動生成のダッシュボード、検査・運用スクリプト（`lint_practice_review.py` / `practice.py`）を含む。
-- [threads/](threads) — 複数プランにまたがる大規模な変更を「スレッド」単位で束ねるテンプレート。所属プラン・予定順・実行中に判明した事実・仕様変更・手戻りの経緯を記録し、プラン ⇔ スレッドの双方向の関連付けを `lint_threads.py` で検査する。plans の取り込みとリンクのセットアップは [threads の README](threads/README.md#同梱スクリプト) を参照。
-- [spoken-script/](spoken-script) — 独り語りや対談を Markdown で保存する読み上げ台本テンプレート。雛形、任意のコレクション所属の検証、音声化に渡す話者・発話の JSON 抽出を含む。
+### 場面から選ぶ
+
+| 場面                                                     | テンプレート                                     | スターター                                                                             |
+| -------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| 既存コードに機能を足す前に実装手順を決めたい             | [plans](plans/README.md)                         | —                                                                                      |
+| 新しいリポジトリの仕様、技術、実装順を決めたい           | [repo-plans](repo-plans/README.md)               | —                                                                                      |
+| 複数プランに分かれる変更の順序と経緯を追いたい           | [threads](threads/README.md)                     | —                                                                                      |
+| 技術を学ぶためのリポジトリを作りたい                     | [learning-template](learning-template/README.md) | —                                                                                      |
+| 複数の部品が連動する仕組みを題材に学びたい               | [applied-quiz](applied-quiz/README.md)           | —                                                                                      |
+| 外国語会話などの練習ログを添削して次の題材を出してほしい | [practice-review](practice-review/README.md)     | —                                                                                      |
+| 調査や比較の記録を継続して集め、あとから検索したい       | [knowledge-vault](knowledge-vault/README.md)     | [knowledge-vault-daily-life](../starter/knowledge-vault-daily-life/STARTER.md)         |
+| 設計で何を採用したかと理由をあとから確認したい           | [decisions](decisions/README.md)                 | [decisions-web-service](../starter/decisions-web-service/STARTER.md)                   |
+| 独り語りや対談の台本を音声化ツールへ渡したい             | [spoken-script](spoken-script/README.md)         | [spoken-script-personal-podcast](../starter/spoken-script-personal-podcast/STARTER.md) |
+
+### 計画系
+
+| テンプレート                       | 使う場面                                                                                                                                                     | 使わない場面（→代わり）                                                                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| [plans](plans/README.md)           | 既存コードへの機能追加を1つのプランで進めるとき。書式、ステータス、依存関係、初版のスナップショット、整合性チェックを使える。                                | 複数プランを束ねて予定順や手戻りを追うなら [threads](threads/README.md)、新規リポジトリの立ち上げなら [repo-plans](repo-plans/README.md)。 |
+| [repo-plans](repo-plans/README.md) | 新規リポジトリを「仕様・技術選定 → 最小実装 → 土台整備」の3フェーズで立ち上げるとき。計画の書式と整合性チェックを使える。                                    | 既存コードベースに機能を追加するなら [plans](plans/README.md)。                                                                            |
+| [threads](threads/README.md)       | 複数プランにまたがる変更で、所属プラン、予定順、実装中に判明した事実、仕様変更や手戻りを追うとき。plans を内包し、プランとスレッドの双方向リンクを検査する。 | 1プランで閉じる作業なら [plans](plans/README.md)、新規リポジトリの立ち上げなら [repo-plans](repo-plans/README.md)。                        |
+
+### 学習系
+
+| テンプレート                                     | 使う場面                                                                                                                                                                         | 使わない場面（→代わり）                                                                                                                                                                  |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [learning-template](learning-template/README.md) | 技術を学ぶリポジトリ全体を作り、学習方法をディレクトリ構造とエージェント向け指示で定めるとき。ガイド、参考パターン、移植後の検査を使える。                                       | 部品が連動する題材を使った学習なら [applied-quiz](applied-quiz/README.md)、外で行った練習ログのレビューなら [practice-review](practice-review/README.md)。                               |
+| [applied-quiz](applied-quiz/README.md)           | 複数の部品が連動して意味を持つ題材を、解く・読む・組み立てる・部品を掘る、の4活動で学ぶとき。ガイド、記入例、書式の検査を使える。                                                | 単一概念を学ぶ環境など、学習リポジトリ全体を整えるなら [learning-template](learning-template/README.md)。外で行った練習ログのレビューなら [practice-review](practice-review/README.md)。 |
+| [practice-review](practice-review/README.md)     | 外部の練習相手との会話ログを取り込み、未レビュー分からフィードバック・まとめ・次の題材を出すとき。セッションと出力の状態を管理し、ダッシュボードと検査・運用スクリプトを使える。 | 学習リポジトリ全体の構造なら [learning-template](learning-template/README.md)、部品が連動する題材を4活動で学ぶなら [applied-quiz](applied-quiz/README.md)。                              |
+
+### 記録系
+
+| テンプレート                                 | 使う場面                                                                                                                                                                                               | 使わない場面（→代わり）                                                                     |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| [knowledge-vault](knowledge-vault/README.md) | 長期にわたる調査・比較・判断の記録を、人と AI が検索して使える形で蓄積するとき。frontmatter 付き Markdown、スキーマ・検証、ダッシュボード、SQLite 全文検索、重複チェック、見送り台帳への圧縮を使える。 | リポジトリの設計判断の採否と理由を1件ずつ残すなら [decisions](decisions/README.md)。        |
+| [decisions](decisions/README.md)             | リポジトリの設計判断を、何を決めたかと理由を添えて1判断＝1ファイルの ADR に残すとき。採否の状態と置き換え関係を検査できる。                                                                            | 調査・比較の過程を長期にわたって蓄積するなら [knowledge-vault](knowledge-vault/README.md)。 |
+| [spoken-script](spoken-script/README.md)     | 独り語りや対談を Markdown の台本にして音声化するとき。雛形、任意のコレクション所属の検証、話者と発話の JSON 抽出を使える。                                                                             | 音声化やコレクション管理が不要な原稿の下書きなら、普段の文書やメモで足りる。                |
+
+### 系統をまたぐ使い分け
+
+- 設計判断の採否と理由は [decisions](decisions/README.md)、その判断を実装するための手順と作業分割は [plans](plans/README.md) に書く。
+- 練習中に組み立て方を選んだ理由は [applied-quiz](applied-quiz/README.md) の練習記録に残す。実際のリポジトリで採用・不採用にした設計の理由は [decisions](decisions/README.md) に残す。
+- 複数プランをまたぐ仕様変更や手戻りの経緯は [threads](threads/README.md) に書く。恒久的な設計判断は [decisions](decisions/README.md) に記録し、スレッドから参照する。
+- 練習ログを添削して次の題材を出すなら [practice-review](practice-review/README.md)、調査・比較・判断を長期にわたって蓄積するなら [knowledge-vault](knowledge-vault/README.md) を使う。
+
+### どれも合わないケース
+
+- 誤字やリンク切れのような一度きりの小さな修正は、差分とコミットメッセージで意図が伝わる。
+- 担当・進捗・判断の経緯を既存の Issue トラッカーで追えているチームは、その運用を続ければ足りる。
+- 自分が後日読み返すだけの買い物メモなど、AI に読ませる必要のない記録は、普段のメモアプリで足りる。
+- 写真や動画の素材整理など、Markdown を正本にできない対象は、素材を直接扱える管理ツールを使う。
+- 数日で破棄する動作検証用リポジトリなら、検証コマンドと結果を短く残すだけで足りる。
 
 ## 使い方
 
