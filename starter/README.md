@@ -7,11 +7,11 @@
 
 ## 一覧
 
-| スターター                                                                  | 元のテンプレート                                | 題材                                                                                             |
-| --------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [decisions-web-service](decisions-web-service/STARTER.md)                   | [core/decisions](../core/decisions)             | タスクボード Web サービスの API で、設計判断8件（置き換え・不採用・提案中を含む）                |
-| [knowledge-vault-daily-life](knowledge-vault-daily-life/STARTER.md)         | [core/knowledge-vault](../core/knowledge-vault) | 架空の人物の日常生活の記録を約1年分（近況・古い記録の要約・やめたことの台帳・area での絞り込み） |
-| [spoken-script-personal-podcast](spoken-script-personal-podcast/STARTER.md) | [core/spoken-script](../core/spoken-script)     | 就寝前の個人用ポッドキャスト。シリーズ別の設定、独り語りと対話の台本、音声化への受け渡し         |
+| スターター                                                                  | 元のテンプレート                                | 題材                                                                                                               |
+| --------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [decisions-web-service](decisions-web-service/STARTER.md)                   | [core/decisions](../core/decisions)             | タスクボード Web サービスの API で、設計判断8件（置き換えの連鎖・複数判断の一括置き換え・不採用・提案中を含む）    |
+| [knowledge-vault-daily-life](knowledge-vault-daily-life/STARTER.md)         | [core/knowledge-vault](../core/knowledge-vault) | 架空の人物の日常生活の記録を約1年分（近況・古い記録の要約・やめたことの台帳・profile への昇格・area での絞り込み） |
+| [spoken-script-personal-podcast](spoken-script-personal-podcast/STARTER.md) | [core/spoken-script](../core/spoken-script)     | 就寝前の個人用ポッドキャスト。自然の独り語りと暮らしの文化を語る対話をシリーズ別に蓄積し、音声化に渡す             |
 
 ## 構成
 
@@ -45,21 +45,4 @@ lint: decisions/lint_decisions.py decisions # スターターのルートから�
 | `samples`      |      | テンプレートのサンプルデータで、スターターの成果物に置き換えるもの（検査しない。`*` は `/` をまたぐ）                              |
 | `lint`         | ✓    | スターターのルートから実行する検査。`[a, b]` で複数。`uv` で始まるものはそのまま実行し、それ以外は Python スクリプトとして実行する |
 
-## スターターを作る・直すときのルール
-
-- テンプレートのファイル（ガイド・記入例・lint）はスターター側で編集しない。理由: core と食い違うと、どちらが正しいか分からなくなる。直すときは core を直し、`--sync` で反映する。
-- `extended` に挙げたファイルは、core の内容を消さずに追記だけする（導入先固有の運用を書き足す想定）。
-- `adapted` に挙げてよいのは、テンプレートの導入手順（`guides/` の導入ガイド）が書き換え箇所として挙げているファイルだけ。それ以外の道具（CLI など）を変えたくなったら、core を汎用的に直す。
-- スターターに新しいルールを書かない。必要なルールが見つかったら core のガイドに足す。スターターには成果物と、導入先として自然な書き足しだけを置く。
-- `STARTER.md` には「references より複雑な点」（どの状況をどのファイルが示すか）と、試せる作業の例を書く。題材が違うだけで示す状況が同じスターターは作らない。
-- 成果物は架空の題材で、テンプレートの lint をエラー0で通す状態にする。
-- 新しいスターターを足したら、上の一覧とリポジトリルートの `CLAUDE.md` に1行足し、元テンプレートの README からも名前で触れる。
-
-## 検査
-
-テンプレート集のルートで実行する。core のテンプレートを変更したときも、対応するスターターについて実行する。
-
-```bash
-uv run starter/check_starters.py           # 全スターター: core との一致、extended の追記のみ、lint
-uv run starter/check_starters.py --sync    # core の変更をコピーへ反映してから検査
-```
+スターターの作成・編集と同期の手順は [AGENTS.md](AGENTS.md) を参照。

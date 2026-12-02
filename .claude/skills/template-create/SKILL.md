@@ -4,7 +4,7 @@ description: core/ 配下に新しいテンプレートフォルダ（plans, rep
 meta:
   tag: []
   description: no description
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # template-create
@@ -96,9 +96,9 @@ inspect の結果で次がすべて満たされるまで直す: リンク切れ�
 
 ### 8. 登録する
 
-- リポジトリルートの [README.md](../../../README.md) の「core の中身」に1行足す。
+- [core/README.md の一覧](../../../core/README.md#一覧)に1行足す。
 - 既存テンプレートとの境界がある場合は、相手の README にも「〜は別テンプレート `<name>` で扱う」と1行足す。
-- 成果物が積み重なった状態の例が要るなら、`references/` を増やさずに `starter/<name>-<題材>/` にスターターを作る。作り方とルールは [starter/README.md](../../../starter/README.md)。作ったら `uv run starter/check_starters.py` を通す。
+- 成果物が積み重なった状態の例が要るなら、`references/` を増やさずに `starter/<name>-<題材>/` にスターターを作る。作り方とルールは [starter/AGENTS.md](../../../starter/AGENTS.md)。作ったら `uv run starter/check_starters.py` を通す。
 
 ## 報告
 

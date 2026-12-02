@@ -1,4 +1,7 @@
-@./README.md
+# テンプレート集の作業規約
+
+- テンプレート本体の編集は [core/AGENTS.md](core/AGENTS.md) に従う。
+- スターターの編集は [starter/AGENTS.md](starter/AGENTS.md) に従う。
 
 ## このフォルダだけを開いたとき
 
