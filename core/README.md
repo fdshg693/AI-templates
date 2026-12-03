@@ -8,17 +8,18 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 
 ### 場面から選ぶ
 
-| 場面                                                     | テンプレート                                     | スターター                                                                             |
-| -------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| 既存コードに機能を足す前に実装手順を決めたい             | [plans](plans/README.md)                         | —                                                                                      |
-| 新しいリポジトリの仕様、技術、実装順を決めたい           | [repo-plans](repo-plans/README.md)               | —                                                                                      |
-| 複数プランに分かれる変更の順序と経緯を追いたい           | [threads](threads/README.md)                     | —                                                                                      |
-| 技術を学ぶためのリポジトリを作りたい                     | [learning-template](learning-template/README.md) | —                                                                                      |
-| 複数の部品が連動する仕組みを題材に学びたい               | [applied-quiz](applied-quiz/README.md)           | —                                                                                      |
-| 外国語会話などの練習ログを添削して次の題材を出してほしい | [practice-review](practice-review/README.md)     | —                                                                                      |
-| 調査や比較の記録を継続して集め、あとから検索したい       | [knowledge-vault](knowledge-vault/README.md)     | [knowledge-vault-daily-life](../starter/knowledge-vault-daily-life/STARTER.md)         |
-| 設計で何を採用したかと理由をあとから確認したい           | [decisions](decisions/README.md)                 | [decisions-web-service](../starter/decisions-web-service/STARTER.md)                   |
-| 独り語りや対談の台本を音声化ツールへ渡したい             | [spoken-script](spoken-script/README.md)         | [spoken-script-personal-podcast](../starter/spoken-script-personal-podcast/STARTER.md) |
+| 場面                                                               | テンプレート                                     | スターター                                                                             |
+| ------------------------------------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| 既存コードに機能を足す前に実装手順を決めたい                       | [plans](plans/README.md)                         | —                                                                                      |
+| 新しいリポジトリの仕様、技術、実装順を決めたい                     | [repo-plans](repo-plans/README.md)               | —                                                                                      |
+| 複数プランに分かれる変更の順序と経緯を追いたい                     | [threads](threads/README.md)                     | —                                                                                      |
+| 技術を学ぶためのリポジトリを作りたい                               | [learning-template](learning-template/README.md) | —                                                                                      |
+| 複数の部品が連動する仕組みを題材に学びたい                         | [applied-quiz](applied-quiz/README.md)           | —                                                                                      |
+| 外国語会話などの練習ログを添削して次の題材を出してほしい           | [practice-review](practice-review/README.md)     | —                                                                                      |
+| 調査や比較の記録を継続して集め、あとから検索したい                 | [knowledge-vault](knowledge-vault/README.md)     | [knowledge-vault-daily-life](../starter/knowledge-vault-daily-life/STARTER.md)         |
+| 設計で何を採用したかと理由をあとから確認したい                     | [decisions](decisions/README.md)                 | [decisions-web-service](../starter/decisions-web-service/STARTER.md)                   |
+| 独り語りや対談の台本を音声化ツールへ渡したい                       | [spoken-script](spoken-script/README.md)         | [spoken-script-personal-podcast](../starter/spoken-script-personal-podcast/STARTER.md) |
+| 分かっている断片から案を並行して探索し、根拠と次の検証を整理したい | [idea-exploration](idea-exploration/README.md)   | —                                                                                      |
 
 ### 計画系
 
@@ -38,11 +39,12 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 
 ### 記録系
 
-| テンプレート                                 | 使う場面                                                                                                                                                                                               | 使わない場面（→代わり）                                                                     |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| [knowledge-vault](knowledge-vault/README.md) | 長期にわたる調査・比較・判断の記録を、人と AI が検索して使える形で蓄積するとき。frontmatter 付き Markdown、スキーマ・検証、ダッシュボード、SQLite 全文検索、重複チェック、見送り台帳への圧縮を使える。 | リポジトリの設計判断の採否と理由を1件ずつ残すなら [decisions](decisions/README.md)。        |
-| [decisions](decisions/README.md)             | リポジトリの設計判断を、何を決めたかと理由を添えて1判断＝1ファイルの ADR に残すとき。採否の状態と置き換え関係を検査できる。                                                                            | 調査・比較の過程を長期にわたって蓄積するなら [knowledge-vault](knowledge-vault/README.md)。 |
-| [spoken-script](spoken-script/README.md)     | 独り語りや対談を Markdown の台本にして音声化するとき。雛形、任意のコレクション所属の検証、話者と発話の JSON 抽出を使える。                                                                             | 音声化やコレクション管理が不要な原稿の下書きなら、普段の文書やメモで足りる。                |
+| テンプレート                                   | 使う場面                                                                                                                                                                                               | 使わない場面（→代わり）                                                                                                                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [knowledge-vault](knowledge-vault/README.md)   | 長期にわたる調査・比較・判断の記録を、人と AI が検索して使える形で蓄積するとき。frontmatter 付き Markdown、スキーマ・検証、ダッシュボード、SQLite 全文検索、重複チェック、見送り台帳への圧縮を使える。 | リポジトリの設計判断の採否と理由を1件ずつ残すなら [decisions](decisions/README.md)。                                                                                                                                        |
+| [decisions](decisions/README.md)               | リポジトリの設計判断を、何を決めたかと理由を添えて1判断＝1ファイルの ADR に残すとき。採否の状態と置き換え関係を検査できる。                                                                            | 調査・比較の過程を長期にわたって蓄積するなら [knowledge-vault](knowledge-vault/README.md)。                                                                                                                                 |
+| [idea-exploration](idea-exploration/README.md) | 企画や業務改善の案を並行して掘り、派生・合流・比較を経て検証や実装計画へ渡すとき。                                                                                                                     | 判断の採否を残すなら [decisions](decisions/README.md)、長期にわたる調査記録の蓄積なら [knowledge-vault](knowledge-vault/README.md)、実行手順の計画なら [plans](plans/README.md) または [repo-plans](repo-plans/README.md)。 |
+| [spoken-script](spoken-script/README.md)       | 独り語りや対談を Markdown の台本にして音声化するとき。雛形、任意のコレクション所属の検証、話者と発話の JSON 抽出を使える。                                                                             | 音声化やコレクション管理が不要な原稿の下書きなら、普段の文書やメモで足りる。                                                                                                                                                |
 
 ### 系統をまたぐ使い分け
 
@@ -50,6 +52,7 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 - 練習中に組み立て方を選んだ理由は [applied-quiz](applied-quiz/README.md) の練習記録に残す。実際のリポジトリで採用・不採用にした設計の理由は [decisions](decisions/README.md) に残す。
 - 複数プランをまたぐ仕様変更や手戻りの経緯は [threads](threads/README.md) に書く。恒久的な設計判断は [decisions](decisions/README.md) に記録し、スレッドから参照する。
 - 練習ログを添削して次の題材を出すなら [practice-review](practice-review/README.md)、調査・比較・判断を長期にわたって蓄積するなら [knowledge-vault](knowledge-vault/README.md) を使う。
+- 案の探索・比較から次の検証へ渡すなら [idea-exploration](idea-exploration/README.md)、採用した設計判断の記録なら [decisions](decisions/README.md)、実装手順の計画なら [plans](plans/README.md) または [repo-plans](repo-plans/README.md) を使う。
 
 ### どれも合わないケース
 
