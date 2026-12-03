@@ -4,7 +4,7 @@ description: core/ 配下のテンプレートフォルダ（plans, repo-plans, 
 meta:
   tag: []
   description: no description
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # template-review
@@ -43,6 +43,8 @@ meta:
 - AGENTS.md だけで、フォルダの目的・場面ごとに読むファイル・守るべき不変条件が分かるか
 - AGENTS.md に人間向けの背景・経緯が多すぎないか（常時ロードされる。目安150行以内）
 - README は「何のテンプレートか・誰向けか・導入方法」に集中し、エージェント向けルールを重複して持っていないか。食い違いが無いか
+- README に `## 前提と限界` があり、そのテンプレート自体の前提と限界が書かれているか。README に他テンプレートとの比較・線引きが紛れ込んでいないか（[core/AGENTS.md](../../../core/AGENTS.md)）
+- [選び方ガイド](../../../core/README.md#一覧)に対象テンプレートが載っているか。使い分けの説明が README の前提・限界と整合しているか
 - テンプレート置き場での編集時とコピー先での利用時、どちら向けの指示かが明確か（パス表記の差など）
 
 ### 3. Progressive Disclosure
