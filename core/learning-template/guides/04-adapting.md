@@ -27,16 +27,16 @@
 
 ## `references/` とコピー先の対応
 
-| `references/` 内のパス                                                                        | コピー先のパス                             | 役割                                                         |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------ |
-| [`AGENTS.md`](../references/AGENTS.md) / `CLAUDE.md` / [`README.md`](../references/README.md) | `/AGENTS.md` / `/CLAUDE.md` / `/README.md` | リポジトリ全体のルールと索引（必須）                         |
-| [`study/AGENTS.md`](../references/study/AGENTS.md)                                            | `study/AGENTS.md`                          | テーマ一覧・ユーザーの理解度                                 |
-| [`study/{topic}/`](../references/study/{topic}/AGENTS.md)                                     | `study/<テーマ名>/`                        | テーマの現状まとめ（`AGENTS.md`）とロードマップ（`PLAN.md`） |
-| [`study/{topic}/{project}/`](../references/study/{topic}/{project}/README.md)                 | `study/<テーマ名>/<プロジェクト名>/`       | 1プロジェクト分のファイル一式                                |
-| [`reading/`](../references/reading/AGENTS.md)                                                 | `reading/`（`{topic}` はリネーム）         | 座学（任意）                                                 |
-| [`sandbox/`](../references/sandbox/AGENTS.md)                                                 | `sandbox/`                                 | ローカル検証（任意）。中身は `study/` と同じ構成で作る       |
-| [`build/`](../references/build/AGENTS.md)                                                     | `build/`（`{project}` はリネーム）         | 本格プロジェクト（任意）                                     |
-| [`cheatsheet/`](../references/cheatsheet/AGENTS.md)                                           | `cheatsheet/`                              | 操作リファレンス（任意）                                     |
+| `references/` 内のパス                                                                        | コピー先のパス                             | 役割                                                                 |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------- |
+| [`AGENTS.md`](../references/AGENTS.md) / `CLAUDE.md` / [`README.md`](../references/README.md) | `/AGENTS.md` / `/CLAUDE.md` / `/README.md` | リポジトリ全体のルールと索引（必須）                                 |
+| [`study/AGENTS.md`](../references/study/AGENTS.md)                                            | `study/AGENTS.md`                          | テーマ一覧・ユーザーの理解度（到達点）                               |
+| [`study/{topic}/`](../references/study/{topic}/AGENTS.md)                                     | `study/<テーマ名>/`                        | テーマの現状まとめ（`AGENTS.md`）と現在地・ロードマップ（`PLAN.md`） |
+| [`study/{topic}/{project}/`](../references/study/{topic}/{project}/README.md)                 | `study/<テーマ名>/<プロジェクト名>/`       | 1プロジェクト分のファイル一式                                        |
+| [`reading/`](../references/reading/AGENTS.md)                                                 | `reading/`（`{topic}` はリネーム）         | 座学（任意）                                                         |
+| [`sandbox/`](../references/sandbox/AGENTS.md)                                                 | `sandbox/`                                 | ローカル検証（任意）。中身は `study/` と同じ構成で作る               |
+| [`build/`](../references/build/AGENTS.md)                                                     | `build/`（`{project}` はリネーム）         | 本格プロジェクト（任意）                                             |
+| [`cheatsheet/`](../references/cheatsheet/AGENTS.md)                                           | `cheatsheet/`                              | 操作リファレンス（任意）                                             |
 
 ## 置き換えるべきプレースホルダ
 
@@ -75,6 +75,27 @@
 - [ ] ルート `AGENTS.md` の「ガードレール」を自分の学習対象に合わせて見直した（例: 課金の発生する
       操作、外部への副作用がある操作は明示的な許可が出るまで実行しない、等）
 - [ ] `（…）` の記入欄を、実際の内容に置き換えるか、置き換えるまでは「未着手」とわかる状態にした
+
+## 学習以外の用途で使うとき
+
+このテンプレートは学習用だが、戦略の検討や調査など「テーマを段階的に掘り下げ、セッションをまたいで再開する」
+用途にも使える。その場合は、名前と欄の意味を次のように読み替える。ファイル構成と「現在地」の扱いは変えない。
+
+| 学習用の名前                             | 読み替え                                            |
+| ---------------------------------------- | --------------------------------------------------- |
+| `study/AGENTS.md` の「理解度」「到達点」 | 検討の到達点（どこまで検討し、何が決まったか）      |
+| テーマ `AGENTS.md` の「学習済みの概念」  | 次の3節に分ける（下記）                             |
+| プロジェクト                             | 1つの問いに答える検討の単位（調査・比較・試作など） |
+
+「学習済みの概念」は、学習の用途では「学んだ概念」1つで足りる。検討の用途では、誰が決めたかと根拠の確かさが
+行ごとに違うので、次の3節に分ける。1つの欄にまとめると、調べた事実や AI の提案が利用者の決定と
+同じ重さで並び、再開した AI が未決定の提案を決定済みとして扱うおそれがある。
+
+- **決めたこと（利用者の判断）** — 利用者が明示的に決めたことだけ。1行1件
+- **分かったこと（出典付きの事実）** — 調べて分かった事実。1行1件で、数値・出典はプロジェクトの `README.md` に置いてリンクする
+- **AI の提案（未決定）** — 利用者がまだ判断していない提案。決まったら「決めたこと」へ移す
+
+ルート `AGENTS.md` の「ガードレール」も、検討の用途に合わせて見直す（例: AI の提案を利用者の決定として書かない）。
 
 ## やらないほうがよいこと
 
