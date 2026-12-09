@@ -10,14 +10,15 @@ Checks (the definitions live in guides/format.md; keep the constants below in sy
     - quiz/{slug}.md: type Quiz, status unanswered / answered, headings 条件 / 問い
     - quiz/{slug}-facts.md: type Quiz Facts, status recorded, heading 聞かれた事実,
       no answer heading, quiz names an existing quiz file
-    - walkthroughs/{slug}.md: one base, headings 動いているもの / 同時に動く部分 / 問い
+    - walkthroughs/{slug}.md: one base per slug, many slugs allowed,
+      headings 動いているもの / 同時に動く部分 / 問い
     - walkthroughs/{slug}--{axis}.md: kind variant, one axis, headings 変える軸 / 差分 / 問い,
       base file exists and is kind base
     - builds/{slug}.md: status assembling / assembled, いまの段 is なし only when assembled
     - builds/{slug}--{note}.md: type Build Note, status recorded, non-empty 段 / 決めたこと / 理由
     - spotlights/{slug}.md: part appears in 掘る部品 and not in 動いている状況 or 周りの役割
     - unanswered has no 学習者の答え; answered has it last and non-empty
-    - docs/ is an error
+    - docs/, deliverables/, .claude/, .agents/ are not activity files
     - REQUIRED_FILES exist (skipped with --examples)
     - relative links resolve and stay inside the folder
     - warnings: leftover {placeholder} (skipped with --examples)
@@ -61,7 +62,17 @@ ANSWER_SECTION = "学習者の答え"
 # ---------------------------------------------------------------------------------------
 
 REQUIRED_FILES = ["AGENTS.md", "CLAUDE.md"]
-SKIP_DIRS = {"guides", "references", "snapshot", ".git", "node_modules"}
+SKIP_DIRS = {
+    "guides",
+    "references",
+    "snapshot",
+    ".git",
+    "node_modules",
+    "docs",
+    "deliverables",
+    ".claude",
+    ".agents",
+}
 SKIP_FILES = {"readme.md", "agents.md", "claude.md"}
 ANSWER_KINDS = {"quiz", "walk-base", "walk-variant", "spotlight"}
 FORBIDDEN_HEADINGS = {"答え", "解答"}
@@ -175,7 +186,6 @@ class Linter:
         self.errors = []
         self.warnings = []
         self.checked = 0
-        self.base_walks = []
 
     def _format(self, path, line, msg):
         base = self.root.parent
@@ -321,7 +331,6 @@ class Linter:
             if not (self.root / target).is_file():
                 self.error(path, f"対になるファイルが無い: {target}", self.get(fm, "quiz")[1])
         elif kind == "walk-base":
-            self.base_walks.append(path)
             self.check_type(path, fm, WALKTHROUGH_TYPE)
             status = self.check_status(path, fm, WALKTHROUGH_STATUSES)
             self.check_key(path, fm, "kind", "base", "kind")
@@ -386,9 +395,6 @@ class Linter:
                 self.warn(path, f"プレースホルダ {ph} が残っている", i)
 
     def run(self):
-        docs = self.root / "docs"
-        if docs.is_dir():
-            self.error(docs, "docs/ は作らない（単一概念の解説はこの活動に入れない）")
         if not self.examples:
             for name in REQUIRED_FILES:
                 if not (self.root / name).exists():
@@ -403,9 +409,6 @@ class Linter:
             self.check_file(path, lines)
             if not self.examples:
                 self.check_placeholders(path, lines)
-        if len(self.base_walks) > 1:
-            for path in self.base_walks[1:]:
-                self.error(path, "基本は1本まで")
 
 
 def main():
