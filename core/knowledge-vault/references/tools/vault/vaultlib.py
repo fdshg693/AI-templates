@@ -350,15 +350,15 @@ def _check_relations(vault: Vault, today: dt.date | None) -> list[Issue]:
                     f"next_due={due} を過ぎている。next_action / next_due を更新する",
                 )
             )
-        for name in _EVENT_LINK.findall(doc.body):
-            if not (doc.path.parent / name).is_file():
-                issues.append(
-                    Issue(
-                        "warning",
-                        doc.rel,
-                        f"本文のリンク先 {name} が無い。digests に畳んだなら本文からリンクを外す",
-                    )
-                )
+        issues.extend(
+            Issue(
+                "warning",
+                doc.rel,
+                f"本文のリンク先 {name} が無い。digests に畳んだなら本文からリンクを外す",
+            )
+            for name in _EVENT_LINK.findall(doc.body)
+            if not (doc.path.parent / name).is_file()
+        )
         digests = doc.get("digests") or []
         for event in vault.events_of(doc):
             hit = next(
@@ -396,11 +396,11 @@ def _check_relations(vault: Vault, today: dt.date | None) -> list[Issue]:
                 )
             )
 
-    for doc in vault.of("event"):
-        if doc.scope is not None and doc.folder_key not in entity_keys:
-            issues.append(
-                Issue("warning", doc.rel, f"同じフォルダに index.md が無い（{doc.folder_key}）")
-            )
+    issues.extend(
+        Issue("warning", doc.rel, f"同じフォルダに index.md が無い（{doc.folder_key}）")
+        for doc in vault.of("event")
+        if doc.scope is not None and doc.folder_key not in entity_keys
+    )
 
     for doc in vault.of("note"):
         src = doc.get("source_file")
