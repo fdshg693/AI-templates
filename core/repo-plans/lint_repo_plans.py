@@ -18,6 +18,8 @@ Checks (the definitions live in guides/plan-format.md and guides/plan-skeleton.m
     - asis.md has the headings in ASIS_SECTIONS
     - phase-status.md: the 状態 of each phase agrees with its plan files
     - relative links in every .md file resolve (code blocks are skipped)
+    - a README.md directly under the target is an error when not --examples and the parent
+      has no check_readmes.py (テンプレート用の README.md が残っている。削除する); links in that file are not checked
 
 Problems are printed as `path:line: message`.
 Exit code 1 if any error. `--strict` also fails on warnings.
@@ -26,7 +28,8 @@ Exit code 1 if any error. `--strict` also fails on warnings.
 folders (`drafting/`, `revising/`, `complete/`) that hold the same plan at several
 moments. Each plan's `status` must match its snapshot folder, a phase counts as
 complete when it has a `complete` plan, and asis.md / phase-status.md are not
-required. All other checks are the same as for a real repo-plans folder.
+required. The copied-README error is not raised. All other checks are the same
+as for a real repo-plans folder.
 
 Only the standard library is used.
 """
@@ -273,8 +276,32 @@ class Linter:
             if phase not in seen:
                 self.warn(path, f"フェーズ一覧の表に {phase} の行が見つからない")
 
+    def leftover_template_readme(self):
+        """Return a copied template README that should be a dedicated error.
+
+        Install targets are distinguished from this template's own tree by the
+        parent directory: ``core/`` has ``check_readmes.py``, a fresh repository
+        does not. ``--examples`` lints ``references/``, whose README is the sample
+        index, so it never counts.
+        """
+        if self.examples:
+            return None
+        readme = self.root / "README.md"
+        if not readme.is_file() or (self.root.parent / "check_readmes.py").is_file():
+            return None
+        return readme
+
+    def lint_leftover_readme(self):
+        readme = self.leftover_template_readme()
+        if readme is not None:
+            self.error(readme, "テンプレート用の README.md が残っている。削除する")
+
     def lint_links(self):
+        skip = self.leftover_template_readme()
+        skip = None if skip is None else skip.resolve()
         for path in sorted(self.root.rglob("*.md")):
+            if skip is not None and path.resolve() == skip:
+                continue
             in_fence = False
             for i, line in enumerate(self.read_lines(path), start=1):
                 if FENCE.match(line):
@@ -296,6 +323,7 @@ class Linter:
         if not self.examples:
             self.lint_asis()
         self.lint_phase_status(statuses)
+        self.lint_leftover_readme()
         self.lint_links()
 
 
