@@ -482,10 +482,6 @@ LINTS: dict[str, Callable[[dict[str, Any]], tuple[list[str], list[str]]]] = {
 }
 
 
-def status_meta(status: str) -> StatusMeta:
-    return ENTITY_STATUS[status]
-
-
 def exclusion_of(status: str) -> ExclusionScope:
     if status == TRIAGE_STATUS:
         return TRIAGE_EXCLUSION

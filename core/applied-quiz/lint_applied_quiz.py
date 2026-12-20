@@ -45,7 +45,6 @@ QUIZ_FACTS_STATUS = "recorded"
 QUIZ_FACTS_SECTIONS = ["聞かれた事実"]
 WALKTHROUGH_TYPE = "Walkthrough"
 WALKTHROUGH_STATUSES = {"unanswered", "answered"}
-WALKTHROUGH_KINDS = {"base", "variant"}
 WALKTHROUGH_BASE_SECTIONS = ["動いているもの", "同時に動く部分", "問い"]
 WALKTHROUGH_VARIANT_SECTIONS = ["変える軸", "差分", "問い"]
 BUILD_TYPE = "Build"
@@ -74,7 +73,6 @@ SKIP_DIRS = {
     ".agents",
 }
 SKIP_FILES = {"readme.md", "agents.md", "claude.md"}
-ANSWER_KINDS = {"quiz", "walk-base", "walk-variant", "spotlight"}
 FORBIDDEN_HEADINGS = {"答え", "解答"}
 
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"

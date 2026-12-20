@@ -89,7 +89,7 @@ def headings(lines):
         if match:
             found.append((f"{match.group(1)} {match.group(2)}", i))
     ends = [line - 1 for _, line in found[1:]] + [len(lines)]
-    return [(text, line, end) for (text, line), end in zip(found, ends)]
+    return [(text, line, end) for (text, line), end in zip(found, ends, strict=False)]
 
 
 def find_heading(found, name):
