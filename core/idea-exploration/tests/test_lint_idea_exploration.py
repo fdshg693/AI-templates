@@ -47,7 +47,7 @@ class LintIdeaExplorationTests(unittest.TestCase):
     def test_missing_question_fails_with_file_line_and_reason(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            theme = self.write_theme(root, "# 問いのないテーマ\n\n## 案\n")
+            self.write_theme(root, "# 問いのないテーマ\n\n## 案\n")
 
             result = self.run_linter(root)
 
