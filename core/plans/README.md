@@ -3,7 +3,7 @@
 既存コードベースに機能を追加する前に、AIコーディングエージェントと一緒に「実装プラン」を書き、実行し、片付けるための運用テンプレート。1機能 = 1サブフォルダ（または小さい機能なら1ファイル）。
 
 - **対象**: AGENTS.md / CLAUDE.md を読むコーディングエージェントと作業するリポジトリ。言語・フレームワークは問わない。
-- **含まれるもの**: プランの書式（5点フォーマット・OKF準拠frontmatter・`status`・依存関係）、実行中の更新ルールと progress（進捗記録）、初版の凍結（`snapshot/`）、整合性チェックのスクリプト。
+- **含まれるもの**: プランの書式（5点フォーマット・OKF準拠frontmatter・`status` と `steps`・依存関係）、途中で止める・組み替える・報告して終わらせる手順、progress（調査の生データと判断の詳細）、整合性チェックのスクリプト。
 
 他テンプレートとの使い分けは [選び方ガイド](../README.md#一覧)。
 
@@ -37,9 +37,9 @@
 リポジトリルートで実行する。
 
 ```bash
-uv run plans/snapshot_plan.py plans/{plan-name}           # 初版を snapshot/ に凍結（実行着手前に1回）
 uv run plans/lint_plans.py plans                          # 整合チェック（エラーは path:line: 形式、非0終了）
+uv run plans/lint_plans.py plans --only {path}...         # 指定したファイルが属するプランの問題だけを出す（pre-commit 向け）
 uv run plans/lint_plans.py --examples plans/references    # テンプレート編集時: サンプル自体を検査
 ```
 
-使い方の詳細は [guides/plan-writing.md](guides/plan-writing.md) の「初版の凍結スナップショット」「整合性チェック」節。
+使い方の詳細は [guides/plan-writing.md](guides/plan-writing.md) の「整合性チェック」節。

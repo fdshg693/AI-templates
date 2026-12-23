@@ -463,5 +463,16 @@ class GitTests(PlansCase):
         self.assert_clean("--only", self.root / "foo.md", self.root / "foo/00-overview.md")
 
 
+class ExampleTests(unittest.TestCase):
+    def test_bundled_examples_have_no_errors(self):
+        for folder in ("plans/references", "threads/references/planning"):
+            with self.subTest(folder):
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    code = lp.main(["--examples", str(CORE / folder)])
+                self.assertEqual(code, 0, output.getvalue())
+                self.assertIn("checked 2 plan(s)", output.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

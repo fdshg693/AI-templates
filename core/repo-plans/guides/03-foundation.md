@@ -22,7 +22,8 @@
 | 計画の単位                                           | フェーズフォルダの中の1ファイル                                 | 1機能につき1フォルダ、または1ファイル                                                                                            |
 | `status`                                             | `drafting` / `revising` / `complete`                            | `planning-research` / `planning-breakdown` / `ready` / `implementing-started` / `implementing-in-progress` / `implementing-done` |
 | rough の `status`（`dropped` と `abandoned` が対応） | `drafting` / `promoted` / `dropped`                             | `drafting` / `ready-for-plan` / `promoted` / `abandoned`                                                                         |
-| progress の置き場                                    | `repo-plans/progress/`（フェーズごとに1ファイルへ追記してよい） | フォルダ方式は各プランの `progress/`。1ファイル完結はプラン本体の「完了記録」節                                                  |
+| progress の置き場                                    | `repo-plans/progress/`（フェーズごとに1ファイルへ追記してよい） | フォルダ方式は各プランの `progress/`。1ファイル完結は持たない                                                                    |
+| 完了記録の置き場                                     | `repo-plans/progress/`                                          | フォルダ方式は `99-wrap-up.md`、1ファイル完結はプラン本体の「完了記録」節                                                        |
 | 対話の記録先                                         | 計画の「ユーザーとの対話」                                      | 必須ではない。概要の任意の節「ユーザーへの確認事項と回答」                                                                       |
 
 ## 計画に書くこと

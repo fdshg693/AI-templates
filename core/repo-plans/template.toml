@@ -1,6 +1,6 @@
 # 項目の意味と版の上げ方: core/VERSIONING.md
 schema = 1
-version = "1.0.0"
+version = "1.0.1"
 description = "新しいリポジトリを、仕様・技術選定、最小実装、土台整備の 3 フェーズで計画して立ち上げる。書式とフェーズ順の検査付き。"
 install_to = "repo-plans"
 sectioned = ["AGENTS.md"]
