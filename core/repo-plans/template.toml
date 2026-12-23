@@ -1,0 +1,8 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "新しいリポジトリを、仕様・技術選定、最小実装、土台整備の 3 フェーズで計画して立ち上げる。書式とフェーズ順の検査付き。"
+install_to = "repo-plans"
+sectioned = ["AGENTS.md"]
+seed = ["asis.md", "phase-status.md"]
+after_install = "ルートの AGENTS.md に「新規立ち上げ中（repo-plans のフェーズ 3 完了まで）は `repo-plans/AGENTS.md` に従う」と 1 行足す。"

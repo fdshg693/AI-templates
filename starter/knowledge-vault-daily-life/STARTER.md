@@ -1,6 +1,5 @@
 ---
 template: knowledge-vault
-source: references
 installed_at: .
 extended: []
 adapted: [README.md, AGENTS.md, docs/vault-schema.md, tools/vault/schema.py, vault/README.md, vault/AGENTS.md, vault/_templates/entity.md, vault/_templates/event.md]

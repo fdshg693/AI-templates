@@ -1,0 +1,7 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "OSS を読んで Issue や PR に取り組む過程のメモ、AI の回答、作業、学びを OSS ごとに残す。検査と振り返りの一覧付き。"
+install_to = "oss"
+sectioned = ["AGENTS.md"]
+after_install = "ルートの AGENTS.md に「OSS を読む・質問する・Issue や PR に取り組むときは `oss/AGENTS.md` に従う」と 1 行足す。"

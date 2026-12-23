@@ -1,0 +1,8 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "技術を学ぶリポジトリ全体を作り、学習方法をフォルダ構造とエージェント向けの指示で定める。導入後はすべて導入先で書き換える。"
+install_to = "."
+source = "references"
+seed = ["**"]
+after_install = "templates の core/learning-template/guides/04-adapting.md の手順で書き換える。"

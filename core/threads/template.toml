@@ -1,0 +1,12 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "複数プランに分かれる変更を束ね、所属プラン、予定順、仕様変更や手戻りの経緯を追う。plans を一緒に導入する。"
+install_to = "threads"
+exclude = ["link_plans.py"]
+sectioned = ["AGENTS.md"]
+after_install = "ルートの AGENTS.md に「プランの作成・実行と、複数プランにまたがる作業は `threads/AGENTS.md` に従う」と 1 行足す。"
+
+[[includes]]
+template = "plans"
+to = "planning"

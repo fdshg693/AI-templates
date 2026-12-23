@@ -1,6 +1,5 @@
 ---
 template: spoken-script
-source: references
 installed_at: .
 extended: [AGENTS.md, README.md]
 samples: [scripts/example.md]

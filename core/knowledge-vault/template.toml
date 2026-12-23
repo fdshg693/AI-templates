@@ -1,0 +1,22 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "調査・比較・判断の記録を長期にわたって集め、人と AI が検索できる形で蓄積する。スキーマ検証、一覧の生成、全文検索付き。"
+install_to = "."
+source = "references"
+seed = [
+  ".gitignore",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "README.md",
+  "data/catalog/**",
+  "docs/vault-schema.md",
+  "tools/vault/schema.py",
+  "vault/AGENTS.md",
+  "vault/README.md",
+  "vault/_templates/**",
+  "vault/contacts/**",
+  "vault/profile/**",
+  "vault/scopes/**",
+]
+after_install = "templates の core/knowledge-vault/guides/07-adapting.md の手順で書き換える。schema.py 以外の CLI も直して使うなら、そのファイルを導入先の持ち物にする（`--local`）。"

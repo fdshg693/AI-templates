@@ -33,7 +33,7 @@
    cp -r core/plans/AGENTS.md core/plans/CLAUDE.md core/plans/guides core/plans/references core/plans/lint_plans.py core/plans/snapshot_plan.py {dest}/threads/planning/
    ```
 
-   テンプレート集の `core/threads/planning/` は `core/plans` への Junction（コミットされていない）。`core/threads` をフォルダごとコピーした場合も、2回目のコピーで `threads/planning/` が実体の plans で埋まるので結果は同じになる（その場合は `README.md`・`link_plans.py` を消す）。
+   テンプレート集の `core/threads/planning/` は `core/plans` への Junction（コミットされていない）。`core/threads` をフォルダごとコピーした場合も、2回目のコピーで `threads/planning/` が実体の plans で埋まるので結果は同じになる（その場合は `README.md`・`CHANGELOG.md`・`template.toml`・`link_plans.py` を消す）。
 
 2. （任意）plans の README の手順2に従い、Claude Code 用の進め方を `threads/planning/AGENTS.md` の「導入先固有の運用」節へ書き写す。
 3. ルートの `AGENTS.md`（または `CLAUDE.md`）に「プランの作成・実行と、複数プランにまたがる作業は `threads/AGENTS.md` に従う」と1行足す（Claude Code ならルート `CLAUDE.md` に `@threads/AGENTS.md` でもよい）。サブフォルダの AGENTS.md は、ルートで作業するエージェントに自動では読まれないため。

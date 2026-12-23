@@ -1,0 +1,15 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "外国語会話などの練習ログを取り込み、未レビュー分から添削・まとめ・次の題材を出す。状態管理と検査のスクリプト付き。"
+install_to = "practice-review"
+sectioned = ["AGENTS.md"]
+after_install = "profile.md の「練習の設定」「目標とレベル」を書き換え、記入例の行を消して `uv run practice-review/practice.py refresh practice-review` を実行する。ルートの AGENTS.md に「練習のログ・フィードバック・題材提案を扱うときは `practice-review/AGENTS.md` に従う」と 1 行足す。"
+
+[[extra]]
+from = "references/profile.md"
+to = "profile.md"
+
+[[extra]]
+from = "references/inbox/.gitkeep"
+to = "inbox/.gitkeep"

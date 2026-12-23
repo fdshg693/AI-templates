@@ -25,6 +25,14 @@ INLINE_CODE_OR_LINK = re.compile(
 )
 
 
+def list_templates(core):
+    return [
+        folder
+        for folder in sorted(core.iterdir())
+        if folder.is_dir() and (folder / "README.md").is_file() and (folder / "AGENTS.md").is_file()
+    ]
+
+
 def markdown_lines(lines):
     """Yield 1-based line numbers and text outside fenced code blocks."""
     fence = ""
@@ -97,11 +105,7 @@ def check_readme(readme, other_names):
 
 
 def main():
-    templates = [
-        folder
-        for folder in sorted(CORE.iterdir())
-        if folder.is_dir() and (folder / "README.md").is_file() and (folder / "AGENTS.md").is_file()
-    ]
+    templates = list_templates(CORE)
     names = {folder.name for folder in templates}
     problems = list(check_guide(CORE / "README.md", names))
     for folder in templates:

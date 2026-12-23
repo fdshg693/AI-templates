@@ -197,7 +197,8 @@ def inspect(root: Path) -> dict:
     )
     from_readme = hops_from(root / "README.md")
     reach = {}
-    entry_names = {"README.md", "AGENTS.md", "CLAUDE.md"}
+    # CHANGELOG.md is for maintainers and never distributed, so nothing links to it.
+    entry_names = {"README.md", "AGENTS.md", "CLAUDE.md", "CHANGELOG.md"}
     for md in mds:
         if md.parent.resolve() == root and md.name in entry_names:
             continue
@@ -300,6 +301,11 @@ def inspect(root: Path) -> dict:
     result["placeholders"] = {
         k: sorted(v) for k, v in sorted(ph.items(), key=lambda kv: -len(kv[1]))
     }
+    declaration = root / "template.toml"
+    if declaration.exists():
+        for i, line in enumerate(read(declaration).splitlines(), 1):
+            if TODO_RE.search(line):
+                todos.append(f"{rel(declaration, root)}:{i}")
     result["todos"] = todos
 
     result["tree"] = [{"file": rel(p, root), "lines": len(read(p).splitlines())} for p in files]

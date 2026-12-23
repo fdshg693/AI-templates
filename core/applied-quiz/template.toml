@@ -1,0 +1,7 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "複数の部品が連動する仕組みを、解く・読む・組み立てる・部品を掘る、の 4 活動で学ぶ。書式の検査付き。"
+install_to = "applied-quiz"
+sectioned = ["AGENTS.md"]
+after_install = "ルートの AGENTS.md に「動くまとまりを、解く・読む・組み立てる・部品を掘るときは `applied-quiz/AGENTS.md` に従う」と 1 行足す。"

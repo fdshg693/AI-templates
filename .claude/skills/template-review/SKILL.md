@@ -4,7 +4,7 @@ description: core/ 配下のテンプレートフォルダ（plans, repo-plans, 
 meta:
   tag: []
   description: no description
-  version: 1.0.2
+  version: 1.0.3
 ---
 
 # template-review
@@ -76,6 +76,7 @@ meta:
 
 ### 7. 導入手順の明確さ（追加）
 
+- `uv run core/check_template_versions.py` が対象についてエラーを出さず、README のコピー対象・導入先・書き換えるファイルが `template.toml` の宣言（`source`・`exclude`・`install_to`・`seed`・`extra`・`includes`）と一致するか（[VERSIONING.md](../../../core/VERSIONING.md)）
 - 何をコピーし、何をリネーム・削除し、どのプレースホルダを置き換えるかが分かるか
 - プレースホルダの記法が統一されているか（`{x}` と `<x>` の混在など）
 - 導入直後にやること（スクリプト実行、初回作業）が書かれているか
