@@ -1,7 +1,7 @@
 # 項目の意味と版の上げ方: core/VERSIONING.md
 schema = 1
-version = "1.0.0"
-description = "既存コードに機能を足す前に、実装プランを書き、状態を更新しながら実行する。書式・依存関係の検査と初版の凍結付き。"
+version = "2.0.0"
+description = "既存コードに機能を足す前に、実装プランを書き、状態を更新しながら実行する。書式・依存関係の検査付き。"
 install_to = "plans"
 sectioned = ["AGENTS.md"]
 after_install = "ルートの AGENTS.md に「機能実装前のプランは `plans/AGENTS.md` に従う」と 1 行足す。"
