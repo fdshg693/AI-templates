@@ -119,15 +119,15 @@ TODO: このテンプレートを使うための前提と、このテンプレ�
 
 ## 導入手順
 
-1. 次を導入先リポジトリの `{name}/` にコピーする。この README はコピーしない。
+1. 導入先リポジトリのルートで実行する。`{name}/` に置かれる。
 
-   | コピーするもの | 内容 |
-   | -------------- | ---- |
-   | [AGENTS.md](AGENTS.md) | エージェント向けの運用ルール（入口） |
-   | [CLAUDE.md](CLAUDE.md) | `@./AGENTS.md` を読み込むだけ（Claude Code 用） |
-   | [guides/](guides) | 場面別ガイド（ルールの正本） |
-   | [references/](references) | 記入例（導入先の `{name}/` と同じ構造） |
-   | [{lint}]({lint}) | 成果物の検査 |
+   ```bash
+   skill-tools templates install {name}
+   ```
+
+   skill-tools を使わないなら、このフォルダを `{name}/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml` を消す。
+
+   更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
 
 2. TODO: 置き換えるプレースホルダ（`{{x}}`）があれば一覧にする。無ければこの手順を消す。
 3. ルートの `AGENTS.md`（または `CLAUDE.md`）に「TODO: 〜のときは `{name}/AGENTS.md` に従う」と1行足す（Claude Code ならルート `CLAUDE.md` に `@{name}/AGENTS.md` でもよい）。サブフォルダの AGENTS.md は、ルートで作業するエージェントに自動では読まれないため。

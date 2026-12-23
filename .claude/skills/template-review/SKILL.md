@@ -4,7 +4,7 @@ description: core/ 配下のテンプレートフォルダ（plans, repo-plans, 
 meta:
   tag: []
   description: no description
-  version: 1.0.3
+  version: 1.0.4
 ---
 
 # template-review
@@ -76,8 +76,9 @@ meta:
 
 ### 7. 導入手順の明確さ（追加）
 
-- `uv run core/check_template_versions.py` が対象についてエラーを出さず、README のコピー対象・導入先・書き換えるファイルが `template.toml` の宣言（`source`・`exclude`・`install_to`・`seed`・`extra`・`includes`）と一致するか（[VERSIONING.md](../../../core/VERSIONING.md)）
-- 何をコピーし、何をリネーム・削除し、どのプレースホルダを置き換えるかが分かるか
+- `uv run core/check_template_versions.py` が対象についてエラーを出さず、README の導入先・配らないファイル・書き換えるファイルが `template.toml` の宣言（`source`・`exclude`・`install_to`・`seed`・`extra`・`includes`）と一致するか（[VERSIONING.md](../../../core/VERSIONING.md)）
+- 導入手順が `skill-tools templates install <name>` を先に、手でコピーする方法を後に示しているか（[core/AGENTS.md](../../../core/AGENTS.md)）
+- 手でコピーするときに何を消すか、何をリネームし、どのプレースホルダを置き換えるかが分かるか
 - プレースホルダの記法が統一されているか（`{x}` と `<x>` の混在など）
 - 導入直後にやること（スクリプト実行、初回作業）が書かれているか
 

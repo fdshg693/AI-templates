@@ -5,7 +5,10 @@
 ## 手順
 
 1. [01-philosophy.md](01-philosophy.md) と [02-layout.md](02-layout.md) を読み、何を「エンティティ」にし、何で「scope」を切るかを決める（下の「決めること」）。
-2. `references/` の**中身**を新しいリポジトリのルートにコピーする。`references/` はコピー先と同じ構造なので、パスはそのまま対応する。
+2. 新しいリポジトリのルートで `skill-tools templates install knowledge-vault` を実行する。skill-tools を使わないなら、`references/` の**中身**をルートにコピーする。`references/` は導入先と同じ構造なので、パスはそのまま対応する。
+   - 更新で新しくなるのは `tools/vault/` の CLI（`schema.py` を除く）だけで、`schema.py` と `vault/`・`data/` などの書き換えるファイルは上書きされない。
+   - CLI も自分で直して使うなら、そのファイルを `skill-tools templates update knowledge-vault --local tools/vault/<script>.py` で導入先の持ち物にする。
+   - 更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../../README.md#使い方)にある。
 3. `tools/vault/schema.py` の「# --- 導入先で書き換える ---」の印がある定義を、自分の題材に合わせて書き換える。
    - `SCOPES`: scope 名と説明
    - `ENTITY_STATUS`: ステータスの値・ラベル・分類・並び順・除外範囲

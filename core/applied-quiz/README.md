@@ -14,15 +14,15 @@
 
 ## 導入手順
 
-1. 次を導入先リポジトリの `applied-quiz/` にコピーする。この README はコピーしない。
+1. 導入先リポジトリのルートで実行する。`applied-quiz/` に置かれる。
 
-   | コピーするもの                               | 内容                                                                                      |
-   | -------------------------------------------- | ----------------------------------------------------------------------------------------- |
-   | [AGENTS.md](AGENTS.md)                       | エージェント向けの運用ルール（入口）                                                      |
-   | [CLAUDE.md](CLAUDE.md)                       | `@./AGENTS.md` を読み込むだけ（Claude Code 用）                                           |
-   | [guides/](guides)                            | 場面別ガイド。書式の正本は [guides/format.md](guides/format.md)                           |
-   | [references/](references)                    | 記入例（導入先の `applied-quiz/` と同じ構造）。このまま置き、AGENTS.md のサンプルから辿る |
-   | [lint_applied_quiz.py](lint_applied_quiz.py) | 4活動の検査                                                                               |
+   ```bash
+   skill-tools templates install applied-quiz
+   ```
+
+   skill-tools を使わないなら、このフォルダを `applied-quiz/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml` を消す。
+
+   更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
 
 2. 導入時に置き換える `{name}` 形式のプレースホルダは無い。[guides/format.md](guides/format.md) の `{slug}`、`{axis}`、`{note}` はファイル名の形であり、題材を作るときに名前へ読み替える。
 3. ルートの `AGENTS.md`（または `CLAUDE.md`）に「動くまとまりを、解く・読む・組み立てる・部品を掘るときは `applied-quiz/AGENTS.md` に従う」と1行足す（Claude Code ならルート `CLAUDE.md` に `@applied-quiz/AGENTS.md` でもよい）。サブフォルダの AGENTS.md は、ルートで作業するエージェントに自動では読まれないため。
@@ -34,7 +34,7 @@
 
 5. 最初の問題は、[AGENTS.md](AGENTS.md) の「サンプル」にある初期状態（答えは空、判断ファイルは置かない）で書き始める。
 
-ガイドはコピーした `applied-quiz/guides/` を正本にする。同じリポジトリの別の場所へガイドを複製しない。
+ガイドは導入先の `applied-quiz/guides/` を正本にする。同じリポジトリの別の場所へガイドを複製しない。
 
 ## 同梱スクリプト
 

@@ -29,4 +29,4 @@
 
 1. `guides/01-philosophy.md` と `guides/02-layout.md` を読み、自分の学習目的にどのトップフォルダ構成が
    合うか決める（全部揃える必要はない）。
-2. [guides/04-adapting.md](./guides/04-adapting.md) の手順に従ってコピー・置き換え・検査を行う。
+2. [guides/04-adapting.md](./guides/04-adapting.md) の手順に従って導入・置き換え・検査を行う。

@@ -15,35 +15,17 @@
 
 ## 導入手順
 
-導入先リポジトリのルートに `idea-exploration/` を作り、次をコピーする。README とテストはテンプレート集での説明・保守用なので、導入先にはコピーしない。
-
-| コピー元（`core/idea-exploration/` 内） | コピー先                                    | 用途                                          |
-| --------------------------------------- | ------------------------------------------- | --------------------------------------------- |
-| `AGENTS.md`                             | `idea-exploration/AGENTS.md`                | エージェント向けの入口と不変条件              |
-| `CLAUDE.md`                             | `idea-exploration/CLAUDE.md`                | Claude Code から `AGENTS.md` を読むための参照 |
-| `guides/`                               | `idea-exploration/guides/`                  | 探索・記録・比較・引き継ぎの手順              |
-| `references/`                           | `idea-exploration/references/`              | ガイドから参照する記入例                      |
-| `lint_idea_exploration.py`              | `idea-exploration/lint_idea_exploration.py` | 導入先の記録を検査するスクリプト              |
-
-テンプレート集のリポジトリルートからコピーする場合の例:
+導入先リポジトリのルートで実行する。`idea-exploration/` に置かれる。
 
 ```bash
-SOURCE=core/idea-exploration
-DEST=/path/to/target-repository/idea-exploration
-mkdir -p "$DEST/ideas"
-cp "$SOURCE/AGENTS.md" "$SOURCE/CLAUDE.md" "$SOURCE/lint_idea_exploration.py" "$DEST/"
-cp -R "$SOURCE/guides" "$SOURCE/references" "$DEST/"
+skill-tools templates install idea-exploration
 ```
 
-`/path/to/target-repository` は導入先の実際のパスに置き換える。すでに導入先に `idea-exploration/` がある場合は、既存ファイルを確認してから必要なものを追加する。
+skill-tools を使わないなら、このフォルダを `idea-exploration/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml`・`tests/` を消す。すでに導入先に `idea-exploration/` がある場合は、既存ファイルを確認してから必要なものを追加する。
 
-記入例は必須ではない。実例を探索記録として使う場合だけ、必要に応じて次のように `references/ideas/food-waste/` を `ideas/` にコピーする。数値や判断条件は説明用の仮置きなので、実際の観察結果と混同しない。
+更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
 
-```bash
-SOURCE=core/idea-exploration
-DEST=/path/to/target-repository/idea-exploration
-cp -R "$SOURCE/references/ideas/food-waste" "$DEST/ideas/"
-```
+記入例を探索記録の出発点にする場合だけ、`idea-exploration/references/ideas/food-waste/` を `idea-exploration/ideas/` にコピーする。数値や判断条件は説明用の仮置きなので、実際の観察結果と混同しない。
 
 ### ルールの参照を追加する
 

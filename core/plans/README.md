@@ -14,20 +14,17 @@
 
 ## 導入手順
 
-1. 次を導入先リポジトリの `plans/` にコピーする。
+1. 導入先リポジトリのルートで実行する。`plans/` に置かれる。
 
-   | コピーするもの                       | 内容                                                          |
-   | ------------------------------------ | ------------------------------------------------------------- |
-   | [AGENTS.md](AGENTS.md)               | エージェント向けの運用ルール（入口）                          |
-   | [CLAUDE.md](CLAUDE.md)               | `@./AGENTS.md` を読み込むだけ（Claude Code 用）               |
-   | [guides/](guides)                    | 場面別ガイド（共通ルールの正本）                              |
-   | [references/](references)            | サンプル（導入先の `plans/` と同じ構造）                      |
-   | [lint_plans.py](lint_plans.py)       | frontmatter・依存関係・チェックボックス・節構成の整合チェック |
-   | [snapshot_plan.py](snapshot_plan.py) | 初版プランを `snapshot/` に凍結                               |
+   ```bash
+   skill-tools templates install plans
+   ```
 
-   この README はコピーしない。
+   skill-tools を使わないなら、このフォルダを `plans/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml` を消す。
 
-2. （任意）Claude Code でサブエージェント・スキルを使って進めるなら、[guides/claude-code-execution.md](guides/claude-code-execution.md) を参考に、導入先にあるスキル・サブエージェントに合わせて `plans/AGENTS.md` の「導入先固有の運用」節へ書き写す。Claude Code を使わないなら、このファイルは削除してよい。
+   更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
+
+2. （任意）Claude Code でサブエージェント・スキルを使って進めるなら、[guides/claude-code-execution.md](guides/claude-code-execution.md) を参考に、導入先にあるスキル・サブエージェントに合わせて `plans/AGENTS.md` の「導入先固有の運用」節へ書き写す。Claude Code を使わないなら、このファイルは削除してよい（skill-tools で導入したなら、削除のあと `skill-tools templates update plans --local plans/guides/claude-code-execution.md` を実行すると、以後の更新で衝突にならない）。
 3. ルートの `AGENTS.md`（または `CLAUDE.md`）に「機能実装前のプランは `plans/AGENTS.md` に従う」と1行足す（Claude Code ならルート `CLAUDE.md` に `@plans/AGENTS.md` でもよい）。サブフォルダの AGENTS.md はルートで作業するエージェントに自動では読まれないため。repo-plans から移る場合は、ルートの repo-plans への参照を外すのと同じ変更で、この1行を足す。
 4. リポジトリルートで lint を実行し、エラーが出ないことを確認する（標準ライブラリのみ。`uv` が無ければ `python` でよい）。
 

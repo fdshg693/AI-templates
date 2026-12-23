@@ -1,6 +1,6 @@
 # テンプレート本体
 
-AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に使うリポジトリ運用のテンプレートです。特定の言語・フレームワーク・ツールに依存せず、必要なものを自分のリポジトリにコピーして使います。
+AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に使うリポジトリ運用のテンプレートです。特定の言語・フレームワーク・ツールに依存せず、必要なものを自分のリポジトリに導入して使います。
 
 各テンプレートは、場面別のルールと手順（`guides/`）、導入先と同じ構造の記入例（`references/`）、成果物を検査するスクリプトを基本構成とします。
 
@@ -68,7 +68,49 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 ## 使い方
 
 1. 使いたいテンプレートを選び、そのフォルダの `README.md` を読む。
-2. README の導入手順に従い、必要なファイルを対象リポジトリにコピーする。
-3. プレースホルダやドメイン固有の記述を対象リポジトリ向けに書き換える。
+2. README の導入手順に従って導入する。[skill-tools](https://github.com/fdshg693/AI-tools/tree/main/skill-tools)（0.25.0 以降）で導入すると、入れた版が記録され、手元の変更を残したまま更新できる。無い環境では手でコピーする。
+3. 整形ツールを使うリポジトリでは、下の「整形ツールの対象から外す」を行う。
+4. プレースホルダやドメイン固有の記述を対象リポジトリ向けに書き換える。
+
+### skill-tools で導入・更新する
+
+導入先リポジトリのルートで実行する。
+
+```bash
+skill-tools templates install <name> --dry-run   # 何が置かれるかを見る
+skill-tools templates install <name>
+skill-tools status                               # 新しい版が出ているか、衝突が残っていないか
+skill-tools templates update <name>              # 新しい版を取り込む
+```
+
+- 置かれたファイルと `skill-tools.templates.lock` を一緒にコミットする。`.skill-tools/` は端末ごとの作業状態なので `.gitignore` に入れる。
+- 手元と上流の両方で変わったファイルだけが衝突になり、差分が表示される。手元の変更が要らなければ `--theirs <path>`、手で統合したか手元を残すなら `--ours <path>`、以後ずっと自分で持つなら `--local <path>` を `update` に付ける。
+- 導入先固有の決まりは、`AGENTS.md` の「導入先固有の運用」節に書く。この節は更新しても変わらない。
+- 手でコピー済みのフォルダも、同じ `install`（場所が既定と違えば `--to <フォルダ>`）で管理に入れられる。違うファイルが衝突として出るので、差分を確かめてから `skill-tools templates update <name> --theirs-all` でそろえる。
+
+### 手でコピーする
+
+`README.md`・`CHANGELOG.md`・`template.toml` は配らない。ほかに配らないものと置き場所は、各テンプレートの README（リポジトリのルートに置くものは導入ガイド）にある。更新は、`CHANGELOG.md` を見て自分で取り込む。
+
+### 整形ツールの対象から外す
+
+配られたファイルを導入先の Prettier や ruff が整形すると、手元の変更とみなされ、次に上流が変わったときに不要な衝突になる。導入したら、書き換えないファイルと `AGENTS.md` を対象から外してからコミットする。自分で書くプランや記録は外さなくてよい。plans の例:
+
+```text
+# .prettierignore
+plans/AGENTS.md
+plans/CLAUDE.md
+plans/guides/
+plans/references/
+```
+
+```toml
+# pyproject.toml
+[tool.ruff]
+extend-exclude = ["plans/lint_plans.py", "plans/snapshot_plan.py"]
+force-exclude = true
+```
+
+`force-exclude` は、pre-commit のようにファイル名を渡して ruff を呼ぶときに要る。無いと、渡されたファイルには除外が効かない。
 
 導入後の運用を見たり試したりするには、[スターター一覧](../starter/README.md#一覧)を参照。
