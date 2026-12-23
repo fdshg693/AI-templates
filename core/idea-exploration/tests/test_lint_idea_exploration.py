@@ -17,6 +17,7 @@ class LintIdeaExplorationTests(unittest.TestCase):
             [sys.executable, str(LINTER), *options, str(input_path)],
             capture_output=True,
             text=True,
+            encoding="utf-8",
             check=False,
         )
 
