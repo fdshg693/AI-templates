@@ -25,29 +25,30 @@ inbox/ ──ingest──▶ sessions/ (unreviewed) ──review──▶ feedba
 
 ## 導入手順
 
-1. 次を導入先リポジトリの `practice-review/` にコピーする。この README はコピーしない。
+1. 導入先リポジトリのルートで実行する。`practice-review/` に置かれる。
 
-   | コピーするもの                                                                  | 内容                                                                                                                 |
-   | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-   | [AGENTS.md](AGENTS.md)                                                          | エージェント向けの運用ルール（入口）                                                                                 |
-   | [CLAUDE.md](CLAUDE.md)                                                          | `@./AGENTS.md` を読み込むだけ（Claude Code 用）                                                                      |
-   | [guides/](guides)                                                               | 場面別ガイド（ルールの正本）                                                                                         |
-   | [references/](references)                                                       | 記入例（導入先の `practice-review/` と同じ構造）。`references/` のままコピーし、AGENTS.md の「サンプル」から参照する |
-   | [lint_practice_review.py](lint_practice_review.py) / [practice.py](practice.py) | 検査 / 取り込み・雛形作成・状態更新                                                                                  |
+   ```bash
+   skill-tools templates install practice-review
+   ```
 
-2. 作業用のファイルを作る: `references/profile.md` を `practice-review/profile.md` にコピーし、空の `practice-review/inbox/.gitkeep` を作る。`sessions/`・`feedback/`・`digests/`・`suggestions/` はスクリプトが必要になったときに作る。
-3. `practice-review/profile.md` を書き換える。「練習の設定」（練習するもの・練習相手・フィードバックの言語・母語）と「目標とレベル」を書き、「繰り返している誤り」の表の行と「定着した表現」の本文を消す。frontmatter の `updated_at` を今日に、`covers_through` を空にする。置き換えが必要な `{name}` 形式のプレースホルダは無い。
-4. ルートの `AGENTS.md`（または `CLAUDE.md`）に「練習のログ・フィードバック・題材提案を扱うときは `practice-review/AGENTS.md` に従う」と1行足す（Claude Code ならルート `CLAUDE.md` に `@practice-review/AGENTS.md` でもよい）。サブフォルダの AGENTS.md は、ルートで作業するエージェントに自動では読まれないため。
-5. リポジトリのルートで、`index.md` を作り直してから検査する。
+   skill-tools を使わないなら、このフォルダを `practice-review/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml` を消す。さらに `references/profile.md` を `practice-review/profile.md` にコピーし、空の `practice-review/inbox/.gitkeep` を作る。
+
+   更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
+
+   `profile.md` は自分用に書き換えるファイルで、更新しても上書きされない。`sessions/`・`feedback/`・`digests/`・`suggestions/` はスクリプトが必要になったときに作る。
+
+2. `practice-review/profile.md` を書き換える。「練習の設定」（練習するもの・練習相手・フィードバックの言語・母語）と「目標とレベル」を書き、「繰り返している誤り」の表の行と「定着した表現」の本文を消す。frontmatter の `updated_at` を今日に、`covers_through` を空にする。置き換えが必要な `{name}` 形式のプレースホルダは無い。
+3. ルートの `AGENTS.md`（または `CLAUDE.md`）に「練習のログ・フィードバック・題材提案を扱うときは `practice-review/AGENTS.md` に従う」と1行足す（Claude Code ならルート `CLAUDE.md` に `@practice-review/AGENTS.md` でもよい）。サブフォルダの AGENTS.md は、ルートで作業するエージェントに自動では読まれないため。
+4. リポジトリのルートで、`index.md` を作り直してから検査する。
 
    ```bash
    uv run practice-review/practice.py refresh practice-review
    uv run practice-review/lint_practice_review.py practice-review
    ```
 
-6. 最初の練習のエクスポートを `practice-review/inbox/` に置き、エージェントに「ログを置いたので見て」と頼む。
+5. 最初の練習のエクスポートを `practice-review/inbox/` に置き、エージェントに「ログを置いたので見て」と頼む。
 
-外国語会話以外に使う場合は、手順3の「練習の設定」に練習するものを書けばよい。節の名前（「直すところ」「取り入れたい表現」）は外国語に限らない言い方にしてある。ChatGPT 以外の練習相手なら、取り込みのときに `--source` で名前を付ける。
+外国語会話以外に使う場合は、手順2の「練習の設定」に練習するものを書けばよい。節の名前（「直すところ」「取り入れたい表現」）は外国語に限らない言い方にしてある。ChatGPT 以外の練習相手なら、取り込みのときに `--source` で名前を付ける。
 
 ## 同梱スクリプト
 

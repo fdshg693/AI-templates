@@ -16,15 +16,15 @@
 
 ## 導入手順
 
-1. 次を導入先リポジトリの `decisions/` にコピーする。この README はコピーしない。
+1. 導入先リポジトリのルートで実行する。`decisions/` に置かれる。
 
-   | コピーするもの                         | 内容                                            |
-   | -------------------------------------- | ----------------------------------------------- |
-   | [AGENTS.md](AGENTS.md)                 | エージェント向けの運用ルール（入口）            |
-   | [CLAUDE.md](CLAUDE.md)                 | `@./AGENTS.md` を読み込むだけ（Claude Code 用） |
-   | [guides/](guides)                      | 場面別ガイド（ルールの正本）                    |
-   | [references/](references)              | 記入例（導入先の `decisions/` と同じ構造）      |
-   | [lint_decisions.py](lint_decisions.py) | 判断ファイルの検査・次の番号の表示              |
+   ```bash
+   skill-tools templates install decisions
+   ```
+
+   skill-tools を使わないなら、このフォルダを `decisions/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml` を消す。
+
+   更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
 
    置き換えが必要なプレースホルダは無い。判断の持ち主が決まっていれば、`decisions/AGENTS.md` の「導入先固有の運用」節に書く。
 

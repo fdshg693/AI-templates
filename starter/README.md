@@ -19,10 +19,12 @@
 starter/<template>-<題材>/      # 例: decisions-web-service
 ├── STARTER.md                  # スターターの説明。frontmatter に検査用の宣言（下記）
 ├── README.md / AGENTS.md / CLAUDE.md   # 架空リポジトリのルート。テンプレートへの1行の導線を含む
-└── <installed_at>/             # core/<template>/ を README.md 以外コピーし、成果物を足したもの
+└── <installed_at>/             # core/<template>/ の配るファイルをコピーし、成果物を足したもの
 ```
 
-テンプレートが「`references/` の中身をリポジトリのルートにコピーし、決まった箇所を書き換える」形（knowledge-vault など）なら、`source: references`・`installed_at: .` にし、書き換えるファイルを `adapted`、置き換えるサンプルデータを `samples` に挙げる。
+テンプレートが「`references/` の中身をリポジトリのルートにコピーし、決まった箇所を書き換える」形（knowledge-vault など）なら、`installed_at: .` にし、書き換えるファイルを `adapted`、置き換えるサンプルデータを `samples` に挙げる。
+
+どのファイルをコピーするかは、テンプレートの `template.toml`（`source`・`exclude`）で決まる（[VERSIONING.md](../core/VERSIONING.md#templatetoml-の項目)）。
 
 `STARTER.md` の frontmatter:
 
@@ -38,7 +40,6 @@ lint: decisions/lint_decisions.py decisions # スターターのルートから�
 | キー           | 必須 | 意味                                                                                                                               |
 | -------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `template`     | ✓    | `core/` 直下のフォルダ名                                                                                                           |
-| `source`       |      | コピー元を `core/<template>/<source>/` に絞る（省略時はテンプレート全体）                                                          |
 | `installed_at` | ✓    | スターター内のコピー先（ルートなら `.`）                                                                                           |
 | `extended`     | ✓    | 追記だけを許すコピー（無ければ `[]`）                                                                                              |
 | `adapted`      |      | テンプレートの導入手順が書き換えを求めるファイル（存在だけ検査）                                                                   |

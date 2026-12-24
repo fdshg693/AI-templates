@@ -7,7 +7,8 @@ Usage:
     uv run .claude/skills/template-create/scripts/scaffold_template.py core/<name> --lint-name lint_x.py --dry-run
 
 Creates:
-    AGENTS.md, CLAUDE.md, README.md, guides/<scene>.md (one per --guides entry),
+    AGENTS.md, CLAUDE.md, README.md, template.toml, CHANGELOG.md,
+    guides/<scene>.md (one per --guides entry),
     references/example.md, lint_<snake>.py (from assets/lint_skeleton.py)
 
 Every spot to fill in is marked `TODO:`; inspect_template.py lists them.
@@ -18,6 +19,7 @@ Only the standard library is used.
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
@@ -67,6 +69,32 @@ TODO: このテンプレートで行う作業と対象外を1〜2文で書く。
   ```bash
   uv run core/{name}/{lint} --examples core/{name}/references
   ```
+
+## 導入先固有の運用
+
+TODO: 書き足す内容の例を挙げる。導入先固有の運用はこの節に書き足す。
+"""
+
+
+def template_toml(name):
+    return f"""# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "TODO: 使う場面を1〜2文で書く。"
+install_to = "{name}"
+sectioned = ["AGENTS.md"]
+after_install = "ルートの AGENTS.md に「TODO: 〜のときは `{name}/AGENTS.md` に従う」と 1 行足す。"
+"""
+
+
+def changelog_md():
+    return f"""# Changelog
+
+導入先に届く変更の記録。書き方と版の上げ方はテンプレート集の `core/VERSIONING.md`。
+
+## 1.0.0 - {date.today().isoformat()}
+
+- 最初の版。
 """
 
 
@@ -91,15 +119,15 @@ TODO: このテンプレートを使うための前提と、このテンプレ�
 
 ## 導入手順
 
-1. 次を導入先リポジトリの `{name}/` にコピーする。この README はコピーしない。
+1. 導入先リポジトリのルートで実行する。`{name}/` に置かれる。
 
-   | コピーするもの | 内容 |
-   | -------------- | ---- |
-   | [AGENTS.md](AGENTS.md) | エージェント向けの運用ルール（入口） |
-   | [CLAUDE.md](CLAUDE.md) | `@./AGENTS.md` を読み込むだけ（Claude Code 用） |
-   | [guides/](guides) | 場面別ガイド（ルールの正本） |
-   | [references/](references) | 記入例（導入先の `{name}/` と同じ構造） |
-   | [{lint}]({lint}) | 成果物の検査 |
+   ```bash
+   skill-tools templates install {name}
+   ```
+
+   skill-tools を使わないなら、このフォルダを `{name}/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml` を消す。
+
+   更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
 
 2. TODO: 置き換えるプレースホルダ（`{{x}}`）があれば一覧にする。無ければこの手順を消す。
 3. ルートの `AGENTS.md`（または `CLAUDE.md`）に「TODO: 〜のときは `{name}/AGENTS.md` に従う」と1行足す（Claude Code ならルート `CLAUDE.md` に `@{name}/AGENTS.md` でもよい）。サブフォルダの AGENTS.md は、ルートで作業するエージェントに自動では読まれないため。
@@ -180,6 +208,8 @@ def main():
         "AGENTS.md": agents_md(name, lint, guides),
         "CLAUDE.md": claude_md(),
         "README.md": readme_md(name, lint),
+        "template.toml": template_toml(name),
+        "CHANGELOG.md": changelog_md(),
         "references/example.md": example_md(),
         lint: lint_src.replace("__NAME__", name).replace("__LINT__", lint),
     }

@@ -5,6 +5,7 @@
 3. 出典や執筆メモは別の H2 見出しの下に置く。`scripts/` 以下の記入例を参照できる。
 4. コレクション設定がある場合は、登録済みIDを `collection_id` に書き、`scripts/<collection-id>/` 以下へ保存する。
 5. 保存先を `uv run tools/script.py validate <台本ファイル>` で検証する。コレクションを使う場合は `--config <設定YAML> --root scripts` も指定する。音声化工程へ渡すときは `uv run tools/script.py extract <台本ファイル>` で発話を取り出す。
+6. 音声化するときは、手順5で取り出した JSON を音声化ツールの形式に変えて渡す。`azspeech-cli` スキルが入っていれば使う（ツール `azspeech` と Azure Speech のキーが要る）。`cast` のキーに `speakers[].id`、値に話者ごとの声を書き、`utterances` を順に `lines` の `speaker`・`text` へ移した YAML を作る。変換したファイルは gitignore した場所に置く。無ければ、使う音声化ツールの入力形式を確かめて変換する。
 
 ## 就寝前のポッドキャストを作る
 

@@ -1,0 +1,7 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "リポジトリの設計判断を、何を決めたかと理由を添えて 1 判断 1 ファイルの ADR に残す。置き換え関係の検査付き。"
+install_to = "decisions"
+sectioned = ["AGENTS.md"]
+after_install = "ルートの AGENTS.md に「設計判断を書く・変えるとき、判断に関わるコードを変えるときは `decisions/AGENTS.md` に従う」と 1 行足す。"

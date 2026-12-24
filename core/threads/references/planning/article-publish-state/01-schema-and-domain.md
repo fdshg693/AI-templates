@@ -1,6 +1,5 @@
 ---
 type: Plan Step
-status: implementing-done
 ---
 
 # Step 1: 公開状態と予約日時のカラム・ドメインルール（サンプル）
@@ -33,7 +32,11 @@ status: implementing-done
 
 - `article-domain.md`（既存ファイルへの追記）: 公開状態の3値と、`PublishAt` を持つのは `Scheduled` だけであること
 
+## 作業単位
+
+- [x] カラム追加と既存記事の移行
+- [x] 状態遷移のドメインルール
+
 ## 進め方
 
 - **実行主体**: メインエージェント単独。
-- **TODO化**: カラム追加とドメインルールの2項目。

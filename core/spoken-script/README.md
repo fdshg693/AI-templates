@@ -8,6 +8,8 @@
 
 台本を Markdown で管理し、抽出した JSON を読み込める音声化ツールを用意します。音声化や台本の分類が不要な下書きでは、話者や発話の書式を整える手間がかかります。
 
+音声化に [azspeech](https://github.com/fdshg693/AI-tools/tree/main/azspeech) を使うなら、一緒に入る `azspeech-cli` スキルで台本を渡せます。ツールの導入と Azure Speech のキーは別に用意します。
+
 - [書式と JSON の仕様](guides/format.md)
 - [導入手順](guides/adopting.md)
 - [コピー用ファイル一式](references/)

@@ -17,17 +17,19 @@ OSS を読んで学び、貢献するときの記録を、OSS ごとのフォル
 
 ## 導入手順
 
-1. 次を導入先リポジトリの `oss/` にコピーする。この README はコピーしない。
+1. 導入先リポジトリのルートで実行する。`oss/` に置かれる。
 
-   | コピーするもの                         | 内容                                            |
-   | -------------------------------------- | ----------------------------------------------- |
-   | [AGENTS.md](AGENTS.md)                 | エージェント向けの運用ルール（入口）            |
-   | [CLAUDE.md](CLAUDE.md)                 | `@./AGENTS.md` を読み込むだけ（Claude Code 用） |
-   | [guides/](guides)                      | 場面別ガイド（ルールの正本）                    |
-   | [references/](references)              | 記入例（導入先の `oss/` と同じ構造）            |
-   | [lint_oss_notes.py](lint_oss_notes.py) | 記録の検査、振り返りの対象の一覧                |
+   ```bash
+   skill-tools templates install oss-notes
+   ```
 
-   置き換えが必要なプレースホルダは無い。フォルダ名を `oss/` 以外にする場合は、`AGENTS.md` とガイドにあるコマンドの `oss` を読み替える。clone の置き場所など固有の運用は、`oss/AGENTS.md` の「導入先固有の運用」節に書く。
+   skill-tools を使わないなら、このフォルダを `oss/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml` を消す。
+
+   対話しながらコードを読むための `learning-codebase` スキルも一緒に入る（skill-tools 0.30.0 以降）。要らなければ `--no-deps` を付ける。無くても手順は変わらない。
+
+   更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
+
+   置き換えが必要なプレースホルダは無い。フォルダ名を `oss/` 以外にする場合は、`--to <フォルダ>` を付けて導入し、`AGENTS.md` とガイドにあるコマンドの `oss` を読み替える。clone の置き場所など固有の運用は、`oss/AGENTS.md` の「導入先固有の運用」節に書く。
 
 2. ルートの `AGENTS.md`（または `CLAUDE.md`）に「OSS を読む・質問する・Issue や PR に取り組むときは `oss/AGENTS.md` に従って記録する」と1行足す（Claude Code ならルート `CLAUDE.md` に `@oss/AGENTS.md` でもよい）。サブフォルダの AGENTS.md は、ルートで作業するエージェントに自動では読まれないため。
 3. リポジトリのルートで検査を実行し、エラーが出ないことを確認する（標準ライブラリのみ。`uv` が無ければ `python` でよい）。

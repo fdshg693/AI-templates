@@ -1,0 +1,8 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "分かっている断片から案を並行して探索し、派生・合流・比較を経て根拠と次の検証を整理する。企画や業務改善に使う。"
+install_to = "idea-exploration"
+exclude = ["tests/**"]
+sectioned = ["AGENTS.md"]
+after_install = "ルートの AGENTS.md に「アイデア探索の記録を作成・更新するときは `idea-exploration/AGENTS.md` に従う」と 1 行足す。"

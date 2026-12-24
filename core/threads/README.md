@@ -14,26 +14,22 @@
 
 ## 導入手順
 
-1. 導入先リポジトリに `threads/` を作り、次をコピーする。
+1. 導入先リポジトリのルートで実行する。`threads/` に置かれ、[plans](../plans/README.md) も `threads/planning/` に一緒に入る。
 
-   | コピーするもの                     | コピー先            | 内容                                                                               |
-   | ---------------------------------- | ------------------- | ---------------------------------------------------------------------------------- |
-   | [AGENTS.md](AGENTS.md)             | `threads/`          | エージェント向けの運用ルール（入口）                                               |
-   | [CLAUDE.md](CLAUDE.md)             | `threads/`          | `@./AGENTS.md` を読み込むだけ（Claude Code 用）                                    |
-   | [guides/](guides)                  | `threads/`          | 場面別ガイド（ルールの正本）                                                       |
-   | [references/](references)          | `threads/`          | 記入例（導入先の `threads/` と同じ構造）                                           |
-   | [lint_threads.py](lint_threads.py) | `threads/`          | スレッドとプランの関連付けの検査                                                   |
-   | plans の導入手順の表にあるもの一式 | `threads/planning/` | プランの書式・ガイド・スクリプト（[plans の README](../plans/README.md#導入手順)） |
+   ```bash
+   skill-tools templates install threads
+   ```
 
-   この README と `link_plans.py`（テンプレート集の中でだけ使う）はコピーしない。テンプレート集のルートからなら次のとおり。
+   skill-tools を使わないなら、テンプレート集のルートで次を実行する。`core/threads/planning/` は `core/plans` への Junction（コミットされていない）なので、フォルダごとではなくファイルを指定してコピーする。
 
    ```bash
    mkdir -p {dest}/threads/planning
    cp -r core/threads/AGENTS.md core/threads/CLAUDE.md core/threads/guides core/threads/references core/threads/lint_threads.py {dest}/threads/
-   cp -r core/plans/AGENTS.md core/plans/CLAUDE.md core/plans/guides core/plans/references core/plans/lint_plans.py core/plans/snapshot_plan.py {dest}/threads/planning/
+   cp -r core/plans/. {dest}/threads/planning/
+   rm {dest}/threads/planning/README.md {dest}/threads/planning/CHANGELOG.md {dest}/threads/planning/template.toml
    ```
 
-   テンプレート集の `core/threads/planning/` は `core/plans` への Junction（コミットされていない）。`core/threads` をフォルダごとコピーした場合も、2回目のコピーで `threads/planning/` が実体の plans で埋まるので結果は同じになる（その場合は `README.md`・`link_plans.py` を消す）。
+   更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
 
 2. （任意）plans の README の手順2に従い、Claude Code 用の進め方を `threads/planning/AGENTS.md` の「導入先固有の運用」節へ書き写す。
 3. ルートの `AGENTS.md`（または `CLAUDE.md`）に「プランの作成・実行と、複数プランにまたがる作業は `threads/AGENTS.md` に従う」と1行足す（Claude Code ならルート `CLAUDE.md` に `@threads/AGENTS.md` でもよい）。サブフォルダの AGENTS.md は、ルートで作業するエージェントに自動では読まれないため。
@@ -46,13 +42,16 @@
 
 ### plans を単独で導入済みのリポジトリへ追加する
 
-既存の `plans/` を `threads/planning/` へ移し、上の手順のうち threads 側のファイルだけをコピーする。
+既存の `plans/` を `threads/planning/` へ移してから threads を導入する。導入先のルートで実行する。
 
 ```bash
-mkdir -p {dest}/threads
-git -C {dest} mv plans threads/planning
-cp -r core/threads/AGENTS.md core/threads/CLAUDE.md core/threads/guides core/threads/references core/threads/lint_threads.py {dest}/threads/
+mkdir -p threads
+git mv plans threads/planning
+skill-tools templates install plans --to threads/planning
+skill-tools templates install threads
 ```
+
+2 つ目の `install` までに衝突が出たら、[共通の手順](../README.md#使い方)に従って片付ける。skill-tools を使わないなら、`git mv` のあと、手順1の手動コピーのうち `{dest}/threads/` へコピーする `cp` だけを実行する。
 
 ルートの指示ファイルにある `plans/AGENTS.md` の1行を、手順3の `threads/AGENTS.md` の1行に差し替える。既存のプランは `thread:` を持たないまま使える（スレッドに所属させるときに足す）。
 

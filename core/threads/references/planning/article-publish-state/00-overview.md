@@ -2,12 +2,11 @@
 type: Plan
 status: implementing-done
 thread: ../../topics/article-scheduled-publishing/00-thread.md
+steps: # 上から実行順
+  01-schema-and-domain: done
+  02-editor-and-feeds: done
+  99-wrap-up: done
 ---
-
-## 実装ステータス
-
-- [x] [01-schema-and-domain.md](01-schema-and-domain.md) — 公開状態と予約日時のカラム・ドメインルール
-- [x] [02-editor-and-feeds.md](02-editor-and-feeds.md) — 編集画面の公開設定と、一覧・フィードの絞り込み
 
 # 記事の公開状態と予約日時の導入 実装プラン - 概要（サンプル）
 
@@ -21,7 +20,8 @@ thread: ../../topics/article-scheduled-publishing/00-thread.md
 ## 実装ステップ
 
 1. [01-schema-and-domain.md](01-schema-and-domain.md) — カラム追加とドメインルール
-2. [02-editor-and-feeds.md](02-editor-and-feeds.md) — 編集画面と一覧・フィードの絞り込み → 完了記録: [progress/99-completion.md](progress/99-completion.md)
+2. [02-editor-and-feeds.md](02-editor-and-feeds.md) — 編集画面と一覧・フィードの絞り込み
+3. [99-wrap-up.md](99-wrap-up.md) — 報告事項と完了記録
 
 ## 主要な決定事項
 
@@ -51,4 +51,4 @@ thread: ../../topics/article-scheduled-publishing/00-thread.md
 
 ## 進め方
 
-- **TODO化**: ステップ一覧の各項目をそのまま1つのTODOにする。
+- **実行主体**: メインエージェントが `steps` の順に進める。

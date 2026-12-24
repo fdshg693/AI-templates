@@ -4,7 +4,7 @@ description: core/ 配下に新しい運用テンプレートを作る。最小�
 meta:
   tag: []
   description: MVP・方向性確認・ドッグフード・リファインで進めるテンプレート作成手順
-  version: 1.0.4
+  version: 1.0.7
 ---
 
 # template-create
@@ -50,7 +50,8 @@ uv run .claude/skills/template-create/scripts/scaffold_template.py core/<name> -
 - **`AGENTS.md` / `CLAUDE.md`** — `AGENTS.md` に目的、場面別ガイド、不変条件、記入例、テンプレートの保守手順を置く。150行以内を目安にし、各ファイルに2ホップ以内で届くようにする。`CLAUDE.md` は `@./AGENTS.md` と役割分担のコメントにする。
 - **`guides/`** — 1場面につき1ファイルで、読む場面、作るもの、手順、完了条件を書く。書式や状態値の正本を1か所に置き、他から参照する。
 - **`references/`** — 導入先と同じ配置で、書き方の判断が異なるものごとに記入例を置く。リンクは `references/` 内で解決する。必須のプレースホルダは `{name}` 形式に揃える。
-- **`README.md`** — 対象、`## 前提と限界`、コピー対象、リネーム・必須置換、ルートの指示ファイルへの参照の追加、導入直後の検査を記載する。導入用コマンドは導入先のパス、保守用コマンドは `core/<name>/` のパスにする。
+- **`README.md`** — 対象、`## 前提と限界`、導入手順（書き方は [core/AGENTS.md](../../../core/AGENTS.md)）、リネーム・必須置換、ルートの指示ファイルへの参照の追加、導入直後の検査を記載する。導入用コマンドは導入先のパス、保守用コマンドは `core/<name>/` のパスにする。
+- **`template.toml` / `CHANGELOG.md`** — 版と、配るファイル・導入先・更新時の扱いを宣言する。項目と書き方は [VERSIONING.md](../../../core/VERSIONING.md) に従い、README の「配らないもの・書き換えるもの」と一致させる。ドッグフードで一緒に使って役立ったスキル・フック・ツールがあれば `[bundle]` に書き、それが無い状態でも手順が最後まで回ることを確かめる。
 - **`lint_<snake>.py`** — 最小構成・記入例の成功と、不正な構成の失敗を確認するテストを先に用意する。標準ライブラリで検査を実装し、`--examples` で記入例を検査できるようにする。失敗は `path:line: message` 形式と非0終了で伝える。ガイドと検査条件を同期する。
 
 [選び方ガイド](../../../core/README.md#一覧) の場面別一覧と該当する系統表に登録する。成果物が積み上がった状態の例が必要なら [starter/AGENTS.md](../../../starter/AGENTS.md) に従ってスターターを作り、`uv run starter/check_starters.py` で確認する。
@@ -63,6 +64,7 @@ README の手順に沿って正式版を実験用フォルダに配置し、MVP 
 uv run core/<name>/lint_<snake>.py --examples core/<name>/references
 uv run .claude/skills/template-review/scripts/inspect_template.py core/<name>
 uv run core/check_readmes.py
+uv run core/check_template_versions.py
 ```
 
 リンク切れ、フォルダ外リンク、到達不能ファイル、未処理の `TODO:` を解消し、template-review の基準で確認する。不具合を直した場合は影響する利用操作と検査を再実行して結果を残す。ユーザーには、作成したテンプレート、ドッグフードで修正した点、再検証の結果、残る制約を伝える。

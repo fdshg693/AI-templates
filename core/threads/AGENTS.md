@@ -11,7 +11,7 @@
 | 所属プランがすべて完了した・作業をやめる（`closed` / `abandoned`）                 | [guides/thread-closing.md](guides/thread-closing.md)               |
 | プランを書く・実行する（スレッドに所属するかどうかによらない）                     | [planning/AGENTS.md](planning/AGENTS.md) の場面表                  |
 
-`planning/` は plans テンプレートをそのまま置いたもの。plans のガイドとコマンドに出てくる `plans/` は `threads/planning/` と読み替える（例: `uv run threads/planning/snapshot_plan.py threads/planning/{plan-name}`）。
+`planning/` は plans テンプレートをそのまま置いたもの。plans のガイドとコマンドに出てくる `plans/` は `threads/planning/` と読み替える（例: `uv run threads/planning/lint_plans.py threads/planning`）。
 
 ## 不変条件
 

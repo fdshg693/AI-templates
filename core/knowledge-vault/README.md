@@ -62,6 +62,6 @@
    uv run tools/vault/compact.py list --summary
    ```
 
-3. [guides/07-adapting.md](guides/07-adapting.md) に従ってコピー・書き換え・検証する。この README と `guides/` はコピーしない。
+3. [guides/07-adapting.md](guides/07-adapting.md) に従って導入・書き換え・検証する。この README と `guides/` は導入先に置かない。
 
 別の題材に導入して運用した状態の例（日常生活の記録）は、テンプレート集の `starter/knowledge-vault-daily-life/` にある（スターターの位置づけはテンプレート集ルートの `starter/README.md`）。

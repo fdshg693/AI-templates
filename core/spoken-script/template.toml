@@ -1,0 +1,12 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.1.0"
+description = "独り語りや対談を Markdown の台本にして音声化ツールへ渡す。台本の検証と、話者・発話の JSON 抽出付き。"
+install_to = "."
+source = "references"
+seed = ["AGENTS.md", "CLAUDE.md", "README.md", "scripts/**", "templates/**"]
+after_install = "templates の core/spoken-script/guides/adopting.md の手順で書き換える。音声化に azspeech を使うなら、ツールの導入と Azure Speech のキーの設定も行う。"
+
+[bundle]
+skills = ["azspeech-cli"]
+tools = ["azspeech"]

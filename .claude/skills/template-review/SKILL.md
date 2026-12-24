@@ -4,7 +4,7 @@ description: core/ 配下のテンプレートフォルダ（plans, repo-plans, 
 meta:
   tag: []
   description: no description
-  version: 1.0.2
+  version: 1.0.5
 ---
 
 # template-review
@@ -73,10 +73,13 @@ meta:
 - リンク切れ、フォルダ外へのリンクが無いか。他テンプレートへの依存があるなら明記されているか
 - 元リポジトリ固有のスキル・ツール・ドメイン用語が残っていないか。残すなら「固有なので無視してよい」と明記されているか
 - 特定の AI ツール・OS・言語を暗黙に前提にしていないか
+- `template.toml` の `[bundle]` に書いたスキル・フック・ツールが無くても、手順が最後まで回るか。本文で触れる箇所に、無いときの手順があるか
 
 ### 7. 導入手順の明確さ（追加）
 
-- 何をコピーし、何をリネーム・削除し、どのプレースホルダを置き換えるかが分かるか
+- `uv run core/check_template_versions.py` が対象についてエラーを出さず、README の導入先・配らないファイル・書き換えるファイルが `template.toml` の宣言（`source`・`exclude`・`install_to`・`seed`・`extra`・`includes`）と一致するか（[VERSIONING.md](../../../core/VERSIONING.md)）
+- 導入手順が `skill-tools templates install <name>` を先に、手でコピーする方法を後に示しているか（[core/AGENTS.md](../../../core/AGENTS.md)）
+- 手でコピーするときに何を消すか、何をリネームし、どのプレースホルダを置き換えるかが分かるか
 - プレースホルダの記法が統一されているか（`{x}` と `<x>` の混在など）
 - 導入直後にやること（スクリプト実行、初回作業）が書かれているか
 

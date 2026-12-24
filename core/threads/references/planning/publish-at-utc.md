@@ -1,12 +1,12 @@
 ---
 type: Plan
-status: implementing-in-progress
+status: implementing-started
 thread: ../topics/article-scheduled-publishing/00-thread.md
+steps: # 上から実行順
+  utc-storage: in-progress
+  time-zone-input: todo
+  wrap-up: todo
 ---
-
-## 実装ステータス
-
-- [ ] 予約日時の UTC 保存と、投稿者のタイムゾーンでの入力・表示
 
 # 予約日時の UTC 保存 実装プラン（サンプル・単一ファイル完結・手戻り）
 
@@ -46,4 +46,8 @@ thread: ../topics/article-scheduled-publishing/00-thread.md
 ## 進め方
 
 - **実行主体**: メインエージェント単独。
-- **TODO化**: マイグレーション、モデル、編集画面の3項目。
+- **ステップ**: `utc-storage` はモデルとマイグレーション（画面は JST の表示のまま）、`time-zone-input` は編集画面。
+
+## 報告事項
+
+## 完了記録

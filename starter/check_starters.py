@@ -8,7 +8,6 @@ Usage:
 
 Each starter declares in the frontmatter of its STARTER.md (rules: starter/README.md):
     template: decisions                                   # folder name under core/
-    source: references                                    # optional: copy core/<template>/<source>/ instead of the whole template
     installed_at: decisions                               # where the template is copied inside the starter
     extended: [AGENTS.md]                                 # files the starter may only append to
     adapted: [tools/vault/schema.py]                      # optional: files the template's install steps tell you to rewrite
@@ -19,7 +18,7 @@ Each starter declares in the frontmatter of its STARTER.md (rules: starter/READM
 `adapted` and `samples` are fnmatch patterns relative to the copy (`*` also matches `/`).
 
 Checks:
-    - every file of core/<template>/[<source>/] except the template's README.md is copied to <starter>/<installed_at>/
+    - every file distributed by core/<template>/template.toml (`source`, `exclude`) is copied to <starter>/<installed_at>/
     - copied files are identical; files in `extended` must contain every core line, in order;
       files in `adapted` must exist; files in `samples` are not checked
     - the template's lint passes when run from the starter root
@@ -41,10 +40,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 CORE = REPO / "core"
-# core から導入先へコピーしないもの（README は人間向けでテンプレート置き場にだけ置く）。
-NOT_COPIED = {"README.md"}
-IGNORED_PARTS = {"__pycache__", ".git", "node_modules"}
 REQUIRED_KEYS = ["template", "installed_at", "extended", "lint"]
+
+sys.path.insert(0, str(CORE))
+from check_template_versions import distributed_files, load_declaration
 
 
 def parse_manifest(path):
@@ -114,21 +113,17 @@ def check_starter(starter, sync):
         if lists[key] is None:
             return [f"{rel(manifest_path)}:1: {key} は [a, b] 形式のリストにする"]
     extended, adapted, samples = lists["extended"], lists["adapted"], lists["samples"]
-    source = template / manifest.get("source", "")
+    declaration, declaration_problems = load_declaration(template)
+    if declaration is None:
+        return declaration_problems
+    source = template / declaration.get("source", "")
     if not source.is_dir():
-        return [f"{rel(manifest_path)}:1: {rel(source)} が存在しない"]
+        return [f"{rel(template / 'template.toml')}:1: {rel(source)} が存在しない"]
     installed = starter / manifest["installed_at"]
 
-    for src in sorted(source.rglob("*")):
-        relative = src.relative_to(source)
-        if (
-            src.is_dir()
-            or src.relative_to(template).as_posix() in NOT_COPIED
-            or IGNORED_PARTS & set(relative.parts)
-        ):
-            continue
-        dest = installed / relative
-        name = relative.as_posix()
+    for name in distributed_files(template, declaration):
+        src = source / name
+        dest = installed / name
         if matches(name, samples):
             continue
         if sync and name not in extended and not matches(name, adapted):
