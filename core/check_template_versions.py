@@ -36,7 +36,8 @@ REQUIRED_KEYS = ("schema", "version", "description", "install_to")
 STRING_KEYS = ("version", "description", "install_to", "source", "after_install")
 GLOB_KEYS = ("exclude", "sectioned", "seed")
 TABLE_KEYS = {"extra": ("from", "to"), "includes": ("template", "to")}
-KNOWN_KEYS = {"schema", *STRING_KEYS, *GLOB_KEYS, *TABLE_KEYS}
+BUNDLE_KEYS = ("skills", "hooks", "tools")
+KNOWN_KEYS = {"schema", *STRING_KEYS, *GLOB_KEYS, *TABLE_KEYS, "bundle"}
 
 VERSION = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
 RELEASE = re.compile(rf"({VERSION.pattern}) - \d{{4}}-\d{{2}}-\d{{2}}")
@@ -156,6 +157,27 @@ def value_problems(declaration):
         if not valid:
             names = "・".join(f"`{field}`" for field in fields)
             yield key, f"`[[{key}]]` には {names} だけを相対パスで書く"
+    if "bundle" in declaration:
+        yield from bundle_problems(declaration["bundle"])
+
+
+def bundle_problems(bundle):
+    """名前が実在するかは見ない（この集まりだけでは一覧が分からない）。"""
+    if not isinstance(bundle, dict) or not bundle:
+        yield "bundle", "`[bundle]` には `skills`・`hooks`・`tools` のどれかを書く"
+        return
+    for key in sorted(bundle.keys() - set(BUNDLE_KEYS)):
+        yield "bundle", f"`[bundle]` に知らないキー `{key}`"
+    for key in BUNDLE_KEYS:
+        names = bundle.get(key, ["x"])
+        if (
+            not isinstance(names, list)
+            or not names
+            or not all(isinstance(name, str) and name and name == name.strip() for name in names)
+        ):
+            yield "bundle", f"`[bundle]` の `{key}` は名前の配列にする（無ければ書かない）"
+        elif len(set(names)) != len(names):
+            yield "bundle", f"`[bundle]` の `{key}` に同じ名前が 2 回ある"
 
 
 def load_declaration(template):
@@ -176,7 +198,7 @@ def load_declaration(template):
 
 
 def key_line(text, key):
-    pattern = re.compile(rf"(\[\[)?{re.escape(key)}\s*(\]\]|=)")
+    pattern = re.compile(rf"\[{{0,2}}{re.escape(key)}\s*(\]|=)")
     for number, line in enumerate(text.splitlines(), start=1):
         if pattern.match(line):
             return number

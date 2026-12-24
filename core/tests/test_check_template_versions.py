@@ -120,6 +120,22 @@ class DeclarationTests(RepoCase):
         for message in ("`install_to` がない", "`seeds`", "`schema` は 1", "`seed` は文字列の配列"):
             self.assert_fails(message)
 
+    def test_bundle(self):
+        self.declare(extra='[bundle]\nskills = ["a", "b"]\ntools = ["c"]\n')
+        self.assert_passes()
+        for body, message in (
+            ("", "のどれかを書く"),
+            ('agents = ["a"]\n', "知らないキー `agents`"),
+            ('skills = "a"\n', "`skills` は名前の配列"),
+            ("hooks = []\n", "`hooks` は名前の配列"),
+            ('tools = [" a"]\n', "`tools` は名前の配列"),
+            ('skills = ["a", "a"]\n', "同じ名前が 2 回"),
+        ):
+            with self.subTest(body=body):
+                self.declare(extra=f"[bundle]\n{body}")
+                self.assert_fails("template.toml:6: ")
+                self.assert_fails(message)
+
     def test_version_format(self):
         for version in ("1.0", "1.0.0-beta", "01.0.0", "v1.0.0"):
             with self.subTest(version=version):
@@ -214,6 +230,15 @@ class StagedTests(RepoCase):
         self.assert_passes()
         self.declare(version="1.0.1", extra='exclude = ["tests/**"]\n')
         self.assert_fails("alpha/guides/use.md", "--staged")  # bump is not staged yet
+        self.git("add", "-A")
+        self.assert_passes("--staged")
+
+    def test_bundle_change_needs_bump(self):
+        bundle = 'exclude = ["tests/**"]\n[bundle]\nskills = ["a"]\n'
+        self.declare(extra=bundle)
+        self.git("add", "-A")
+        self.assert_fails("alpha/template.toml", "--staged")
+        self.declare(version="1.1.0", extra=bundle)
         self.git("add", "-A")
         self.assert_passes("--staged")
 
