@@ -22,6 +22,8 @@
 
    skill-tools を使わないなら、このフォルダを `plans/` へコピーし、`README.md`・`CHANGELOG.md`・`template.toml` を消す。
 
+   差分レビューに使う `review` スキルも一緒に入る（skill-tools 0.30.0 以降）。要らなければ `--no-deps` を付ける。無くても手順は変わらない。レビューの出力は `temp/` にできるので、`.gitignore` に入れる。
+
    更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../README.md#使い方)にある。
 
 2. （任意）Claude Code でサブエージェント・スキルを使って進めるなら、[guides/claude-code-execution.md](guides/claude-code-execution.md) を参考に、導入先にあるスキル・サブエージェントに合わせて `plans/AGENTS.md` の「導入先固有の運用」節へ書き写す。Claude Code を使わないなら、このファイルは削除してよい（skill-tools で導入したなら、削除のあと `skill-tools templates update plans --local plans/guides/claude-code-execution.md` を実行すると、以後の更新で衝突にならない）。

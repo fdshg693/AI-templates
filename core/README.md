@@ -88,6 +88,15 @@ skill-tools templates update <name>              # 新しい版を取り込む
 - 導入先固有の決まりは、`AGENTS.md` の「導入先固有の運用」節に書く。この節は更新しても変わらない。
 - 手でコピー済みのフォルダも、同じ `install`（場所が既定と違えば `--to <フォルダ>`）で管理に入れられる。違うファイルが衝突として出るので、差分を確かめてから `skill-tools templates update <name> --theirs-all` でそろえる。
 
+一緒に使うスキルを持つテンプレートでは、それも入る（skill-tools 0.30.0 以降）。`--no-deps` を付ければ入らず、無くてもテンプレートの手順は最後まで行える。
+
+| テンプレート                             | 一緒に入るスキル    | 使い所                                                       |
+| ---------------------------------------- | ------------------- | ------------------------------------------------------------ |
+| [plans](plans/README.md)                 | `review`            | 実装ステップを終える前の差分レビュー                         |
+| [threads](threads/README.md)             | `review`            | 内包する plans と同じ                                        |
+| [oss-notes](oss-notes/README.md)         | `learning-codebase` | 対話しながらコードを読み、理解を確かめる                     |
+| [spoken-script](spoken-script/README.md) | `azspeech-cli`      | 台本の音声化（ツール `azspeech` の導入コマンドも案内される） |
+
 ### 手でコピーする
 
 `README.md`・`CHANGELOG.md`・`template.toml` は配らない。ほかに配らないものと置き場所は、各テンプレートの README（リポジトリのルートに置くものは導入ガイド）にある。更新は、`CHANGELOG.md` を見て自分で取り込む。

@@ -1,6 +1,6 @@
 # 導入手順
 
-1. 導入先のリポジトリルートで `skill-tools templates install spoken-script` を実行する。skill-tools を使わないなら、[references/](../references/) の中身をルートにコピーする。既存の `README.md` や `AGENTS.md` は残るので、必要な記述を追記する。更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../../README.md#使い方)にある。
+1. 導入先のリポジトリルートで `skill-tools templates install spoken-script` を実行する。skill-tools を使わないなら、[references/](../references/) の中身をルートにコピーする。既存の `README.md` や `AGENTS.md` は残るので、必要な記述を追記する。音声化に使う `azspeech-cli` スキルも一緒に入る（skill-tools 0.30.0 以降）。ほかの音声化ツールを使うなら `--no-deps` を付ける。更新のしかたと、整形ツールの対象から外す設定は[共通の手順](../../README.md#使い方)にある。
 2. `templates/script.md` の初期言語、話者、メモ欄を運用に合わせる。書式を変える場合は [書式ガイド](format.md) と CLI の検証・抽出も合わせて更新する。
 3. `scripts/example.md` を確認してから、運用に合う見本に差し替える。
 4. 導入先のルートで `uv run tools/script.py validate scripts` と `uv run tools/script.py extract scripts/example.md` を実行する。記入例を差し替えた場合は抽出コマンドのパスも合わせる。Python 3.11 以上と uv を使う。依存取得後は `uv run --offline` でも実行できる。
