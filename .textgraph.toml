@@ -1,0 +1,8 @@
+# textgraph: links written as deliberate placeholders, not checked wherever they appear.
+ignore_targets = [
+  # [[...]] of the sample plan tag-popularity-sort.md: conventions of a fictional project.
+  "article-domain",
+  "pagination",
+  # File name pattern to fill in, in the knowledge-vault entity template.
+  "YYYY-MM-DD_*.md",
+]
