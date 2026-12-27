@@ -31,7 +31,7 @@ type: Plan Step
 | `agent-log-archive` | 16   | 上と同じく `!*.example`。lock が 1 つの OS の分しか無く、`kit-lock` で足す（版は変わらず 2 行増） |
 
 - つなぎは、フォルダごとに pre-commit のジョブ 3 つとワークフロー 1 つが増える。5 フォルダに入れるなら、CI を matrix で 1 つにまとめるかを決める。今の `check.py` は `working-directory: <フォルダ>` の行を探すので、matrix の変数では通らない。まとめるなら部品も直す。
-- 手元で済んでいない確認（GitHub Actions、通知、Windows、エージェントが規約に沿うか）は [Step 5](05-trial.md#調査結果) を見る。
+- 手元で済んでいない確認（通知、Windows、エージェントが規約に沿うか）は [Step 5](05-trial.md#調査結果) を見る。
 
 ## 調査結果
 

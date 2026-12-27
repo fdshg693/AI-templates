@@ -31,3 +31,10 @@
 ## `agent-log-archive` の lock
 
 `h1:` が 1 つしか無い。`init -lockfile=readonly` は通るが、`validate` が `does not match any of the checksums recorded in the dependency lock file` で落ちる。provider のキャッシュを使わなくても同じ。`kit-lock` で `h1:` が 2 つ増え、版は変わらず、通るようになった。
+
+## GitHub Actions（`infra`）
+
+| ブランチ                                   | 結果 | 実行                                                                       |
+| ------------------------------------------ | ---- | -------------------------------------------------------------------------- |
+| `mac`（`a006052`）                         | 成功 | [30 秒](https://github.com/fdshg693/AI-infra/actions/runs/52148386225)     |
+| 使い捨て（`main.tf` の整形崩れ。削除済み） | 失敗 | [`kit-fmt`](https://github.com/fdshg693/AI-infra/actions/runs/52148387857) |
