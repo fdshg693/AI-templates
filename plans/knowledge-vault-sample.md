@@ -1,8 +1,8 @@
 ---
 type: Plan
-status: ready
+status: implementing-in-progress
 steps:
-  fix-sample: todo
+  fix-sample: done
   wrap-up: todo
 ---
 

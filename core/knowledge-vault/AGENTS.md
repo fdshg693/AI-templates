@@ -35,5 +35,6 @@
   終わったら `references/data/vault_index.sqlite` と `__pycache__/` を消す（コピー先に持ち込まない）。
 
 - サンプルの日付は 2026-10-20 時点の状態として書いてある（期限切れ・圧縮候補の判定がこの日付を前提にしている）。日付を変えるなら `--today` も合わせる。
+- サンプルは `--today` を付けない `validate.py --strict` でも通る形に保つ（導入直後の検査を失敗させないため）。過ぎた期限が警告になる `action_required` / `scheduled` は、進行中のサンプルに使わない。
 - このフォルダでテンプレートを使った実作業はしない。試すときは別の場所にコピーする。
 - `references/` を変えたら、テンプレート集ルートで `uv run starter/check_starters.py --sync` を実行し、このテンプレートを使うスターター（`starter/knowledge-vault-*`）にも反映する。
