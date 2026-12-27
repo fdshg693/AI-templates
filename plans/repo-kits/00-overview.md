@@ -6,6 +6,7 @@ steps: # 上から実行順
   02-research-mechanisms: done
   03-decide-first-kit: done
   04-build-first-kit: done
+  07-support-existing: todo
   05-trial: todo
   06-generalize: todo
   99-wrap-up: todo
@@ -19,7 +20,8 @@ steps: # 上から実行順
 - 導入した直後に検査が通り、必ず守ると決めた規約に反する変更は検査で落ちる。文章で勧めるだけの規約と、機械で守らせる規約を区別する。
 - キットを更新したとき、導入先が書き換えた部分を残したまま取り込める。
 - 今ある `core/` のテンプレートは、単独でも今までどおり使える。
-- 対象外: 1 つ目のキットの試用が終わる前に 2 つ目を作ること、`skill-tools` への機能追加（要ると分かったら別のプランにする）、既存リポジトリの一括移行。
+- 既にあるリポジトリや、その中の 1 フォルダも、差分を見つけてキットの規約に合わせられる（2026-12-28 に追加）。最初の適用先は `infra` の `skill-tools-telemetry/`。
+- 対象外: 1 つ目のキットの試用が終わる前に 2 つ目を作ること、`skill-tools` への機能追加（要ると分かったら別のプランにする）、複数の既存リポジトリの一括移行（1 か所で試してから Step 6 で決める）、新しいリポジトリでの試用（今は作る予定が無い）。
 
 ### 目指す形
 
@@ -40,13 +42,18 @@ steps: # 上から実行順
 2. [02-research-mechanisms.md](02-research-mechanisms.md) — 配り方を比べ、今の `skill-tools` だけでどこまでできるかを試す
 3. [03-decide-first-kit.md](03-decide-first-kit.md) — 1 つ目のキットの種類・規約・中身をユーザーと決める
 4. [04-build-first-kit.md](04-build-first-kit.md) — 1 つ目のキットと、生成して検査するテストを作る
-5. [05-trial.md](05-trial.md) — 実際のリポジトリで使い、効果と手直しを記録する
-6. [06-generalize.md](06-generalize.md) — 試用の結果から、広げるか、直すか、やめるかを決める
-7. [99-wrap-up.md](99-wrap-up.md) — 報告事項と完了記録
+5. [07-support-existing.md](07-support-existing.md) — 検査を部品に切り出し、既存のリポジトリとサブフォルダに対応する
+6. [05-trial.md](05-trial.md) — `infra` の `skill-tools-telemetry/` をキットに合わせ、効果と手直しを記録する
+7. [06-generalize.md](06-generalize.md) — 試用の結果から、広げるか、直すか、やめるかを決める
+8. [99-wrap-up.md](99-wrap-up.md) — 報告事項と完了記録
+
+## 組み替えの記録
+
+- 2026-12-28: 新しく作るリポジトリの予定が無くなり、ユーザーの指示で、既存のリポジトリへの対応を先に行うことにした。Step 7 を足し、Step 5 の試用先を既存のフォルダに変え、Step 6 を書き直した（直前: `9d47844`）。
 
 ## 主要な決定事項
 
-Step 3 でユーザーと確定した（規約と中身の表は [Step 3](03-decide-first-kit.md#調査結果)）。配り方と設定の分け方は [Step 2](02-research-mechanisms.md#調査結果) の試行で成り立つことを確かめた。
+Step 3 でユーザーと確定した。最後の 3 行は 2026-12-28 の組み替えで足した（規約と中身の表は [Step 3](03-decide-first-kit.md#調査結果)）。配り方と設定の分け方は [Step 2](02-research-mechanisms.md#調査結果) の試行で成り立つことを確かめた。
 
 | 決定                                                                                                                   | 理由                                                                                                                                                                                                                                                                                                                                         |
 | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -58,24 +65,30 @@ Step 3 でユーザーと確定した（規約と中身の表は [Step 3](03-dec
 | 必ず守る規約は検査（pre-commit と CI）で守らせる。エージェントのフックは早く気づくための補助にし、残りだけを文章にする | フックは `--no-deps`・clone の直後・`claude` 以外のエージェントでは入っていないことがあり、`[bundle]` にも「無くても手順が回るものだけ」という決まりがあるため。文章だけの規約は、守られたかどうかが分からない                                                                                                                               |
 | CI と pre-commit は、導入先の `justfile` を通さず、上流が持つ検査を直接呼ぶ                                            | 導入先の `check` を空にしたり、レシピを上書きしたりすると、検査が素通りすることを試行で確かめたため                                                                                                                                                                                                                                          |
 | 1 つ目は小さな AWS/Terraform のリポジトリ（`kit-terraform-aws`）                                                       | 近く作る予定がある。直近にも 2 件始まり、秘密を含みうるファイルの追跡や規約の導入漏れが実際に起きている。Python の CLI は `tools/` に足すので、独立したリポジトリの需要がほぼ無い（[Step 1](01-research-current-gaps.md#種類の候補)）                                                                                                        |
+| 既存への対応は、`.kit/` の検査だけを部品 `core/terraform-checks/` に切り出し、新規用のキットからも参照する             | 今のキットを既存のフォルダに入れると、使わない `plans/`・`decisions/` とダミーの `main.tf` まで入る。部品にすれば、検査の正本を 1 つに保ったまま、要る分だけ入れられる（試行で成り立つことを確認。[Step 7](07-support-existing.md)）                                                                                                         |
+| 構成の場所は設定に書かせず、追跡している `.tf` から検査が見つける                                                      | 既存のフォルダは `terraform/` や `terraform/ingest/` に置いている。設定にすると、書き漏れた構成が検査されないまま通る                                                                                                                                                                                                                        |
+| 最初の適用先は `infra/skill-tools-telemetry/`                                                                          | AWS で、構成が 1 つ、ファイルが 19 と小さく、整形と `validate` は今も通る。`.tf` を変えずに合わせられるので、本番への `apply` が要らない                                                                                                                                                                                                     |
 
 ## 変更/新規ファイル一覧
 
-詳しくは [Step 4](04-build-first-kit.md#触るファイル)。
+詳しくは [Step 4](04-build-first-kit.md#触るファイル)（済み）と [Step 7](07-support-existing.md#触るファイル)。`infra` の変更は、`infra` の `plans/adopt-terraform-checks.md` に書く。
 
 ### 新規
 
 - `core/kit-terraform-aws/` 一式
 - `core/check_kits.py`・`core/tests/test_check_kits.py`
+- `core/terraform-checks/` 一式（Step 7）
 
 ### 変更
 
+- `core/kit-terraform-aws/`・`core/check_kits.py`（Step 7）
 - `core/README.md`・`core/AGENTS.md`・`core/VERSIONING.md`
 - `.claude/skills/template-create/`・`.claude/skills/template-review/`
 - アンブレラ: `maintenance/docs/repo-layout.md`、CI、版の検査の対象（[Step 4](04-build-first-kit.md)）
 
 ## ルール更新ポイント
 
+- `core/AGENTS.md`・`core/README.md`（Step 7）: キットと部品の分け方、新規と既存の入口の使い分け
 - `core/AGENTS.md`（Step 4）: キットを作る・直すときの規則
 - `core/VERSIONING.md`（Step 4）: キットの版の上げ方（規約を厳しくしたときの扱い）
 - `core/README.md`（Step 4）: 「特定の言語・ツールに依存しない」という説明に、キットという例外を足す
@@ -84,5 +97,5 @@ Step 3 でユーザーと確定した（規約と中身の表は [Step 3](03-dec
 ## 進め方
 
 - **実行主体**: メインエージェントが `steps` の順に進める。調査の一部は各ステップに書いたとおりサブエージェントに委任する。
-- **ユーザーの判断が要る所**: Step 5（試用するリポジトリ）、Step 6（続けるかどうか）。回答が出るまで次のステップに進まない。
+- **ユーザーの判断が要る所**: Step 6（続けるかどうか、次の適用先）。回答が出るまで次のステップに進まない。
 - このリポジトリは公開されている。非公開リポジトリの名前と中身は、プランにも progress にも書かない。
