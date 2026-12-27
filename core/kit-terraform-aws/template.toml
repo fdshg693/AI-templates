@@ -1,6 +1,6 @@
 # 項目の意味と版の上げ方: core/VERSIONING.md
 schema = 1
-version = "1.0.0"
+version = "2.0.0"
 description = "（試験的）小さな AWS/Terraform のリポジトリを、規約と検査がそろった状態で始める。プランと設計判断の運用、pre-commit と CI、新しい版の通知付き。"
 install_to = "."
 source = "references"
@@ -18,6 +18,10 @@ seed = [
   "mise.toml",
 ]
 after_install = "`mise trust && mise install && mise exec -- just setup`、`git add -A`、`mise exec -- just check` の順に実行する。続けて README.md・AGENTS.md・main.tf を書き換える（手順は templates の core/kit-terraform-aws/guides/adapting.md）。"
+
+[[includes]]
+template = "terraform-checks"
+to = ".kit"
 
 [[includes]]
 template = "plans"

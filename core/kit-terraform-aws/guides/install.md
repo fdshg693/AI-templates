@@ -27,7 +27,7 @@
    mise exec -- just setup
    ```
 
-   `just setup` は provider を 2 つの OS 向けに取得するので、数分かかることがある。mise をシェルで有効にしていれば、以後の `mise exec --` は要らない。有効にしていないシェルやエディタからのコミットは、pre-commit が `command not found` で止める。そのときは [mise を有効にする](https://mise.jdx.dev/getting-started.html)か、`mise exec -- git commit` を使う。
+   `just setup` は provider を 3 つの OS 向けに取得するので、数分かかることがある。mise をシェルで有効にしていれば、以後の `mise exec --` は要らない。有効にしていないシェルやエディタからのコミットは、pre-commit が `command not found` で止める。そのときは [mise を有効にする](https://mise.jdx.dev/getting-started.html)か、`mise exec -- git commit` を使う。
 
 3. ステージしてから検査する。検査は Git が追跡しているファイルを見るので、先にステージしないと落ちる。
 
@@ -45,6 +45,8 @@
 ## 既にファイルがあるリポジトリに入れるとき
 
 `README.md`・`.gitignore`・`justfile` などが既にあれば、そのまま残る。`just check` が足りない行を 1 つずつ示すので、手で足す。置かれるはずだった中身は、テンプレート集の `core/kit-terraform-aws/references/` にある。
+
+Terraform の構成が既にあるなら、このキットでなく検査の部品だけを入れる（[terraform-checks の手順](../../terraform-checks/guides/adopt.md)）。キットはダミーの `main.tf` や `plans/` も置くため。
 
 ## clone した後
 

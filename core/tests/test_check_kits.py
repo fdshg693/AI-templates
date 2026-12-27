@@ -15,10 +15,12 @@ import check_template_versions as ctv  # noqa: E402
 
 KIT = "kit-terraform-aws"
 KIT_ROOT = CORE / KIT / "references"
+CHECKS = "terraform-checks"
+CHECKS_ROOT = CORE / CHECKS / "references"
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(f"kit_{name}", KIT_ROOT / ".kit" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(f"kit_{name}", CHECKS_ROOT / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     # 配るフォルダに __pycache__ を作らない。
     previous, sys.dont_write_bytecode = sys.dont_write_bytecode, True
@@ -36,10 +38,26 @@ check_update = load("check_update")
 class RunnerTests(unittest.TestCase):
     def test_every_kit_has_cases_with_unique_names(self):
         kits = {path.name for path in CORE.glob("kit-*") if path.is_dir()}
-        self.assertEqual(kits, set(check_kits.CASES))
-        for cases in check_kits.CASES.values():
-            names = [case.name for case in cases]
+        scenarios = check_kits.SCENARIOS.values()
+        self.assertEqual(kits | {CHECKS}, {scenario.template for scenario in scenarios})
+        for scenario in scenarios:
+            names = [case.name for case in scenario.cases]
             self.assertEqual(len(names), len(set(names)))
+
+    def test_guide_examples_are_a_gate(self):
+        guide = (CORE / CHECKS / "guides/adopt.md").read_text(encoding="utf-8")
+        path = ".github/workflows/terraform-checks.yml"
+        for heading, folder in (
+            ("リポジトリのルートに入れたとき", ""),
+            ("リポジトリの中のフォルダに入れたとき", "a/b"),
+        ):
+            with self.subTest(heading):
+                examples = check_kits.guide_examples(guide, heading, folder)
+                self.assertEqual(len(check_kits.gate_commands(examples[path])), 3)
+                self.assertEqual(list(check.check_workflows(folder, [examples[path]])), [])
+                self.assertEqual(list(check.check_lefthook(folder, examples["lefthook.yml"])), [])
+        with self.assertRaises(check_kits.Failed):
+            check_kits.guide_examples(guide, "missing", "")
 
     def test_gate_is_every_run_line_of_the_workflow(self):
         workflow = (KIT_ROOT / ".github/workflows/kit-check.yml").read_text(encoding="utf-8")
@@ -63,28 +81,32 @@ class RunnerTests(unittest.TestCase):
 
 
 class KitFilesTests(unittest.TestCase):
-    def test_every_file_the_kit_owns_is_protected(self):
-        declaration, problems = ctv.load_declaration(CORE / KIT)
-        self.assertEqual(problems, [])
-        owned = [
-            path
-            for path in ctv.distributed_files(CORE / KIT, declaration)
-            if not ctv.matches(path, declaration["seed"])
-        ]
-        self.assertEqual(sorted(owned), sorted(check.PROTECTED[KIT][1]))
+    def test_every_owned_file_is_protected(self):
+        for template in (KIT, CHECKS):
+            with self.subTest(template):
+                declaration, problems = ctv.load_declaration(CORE / template)
+                self.assertEqual(problems, [])
+                owned = [
+                    path
+                    for path in ctv.distributed_files(CORE / template, declaration)
+                    if not ctv.matches(path, declaration.get("seed", []))
+                ]
+                self.assertEqual(sorted(owned), sorted(check.PROTECTED[template][1]))
 
     def test_the_hook_protects_the_same_files(self):
         config = json.loads((KIT_ROOT / ".agents/protect-generated.json").read_text("utf-8"))
         globs = [glob for rule in config["rules"] for glob in rule["paths"]]
-        for path in check.PROTECTED[KIT][1]:
-            self.assertTrue(ctv.matches(path, globs), path)
+        for template in (KIT, CHECKS):
+            folder, paths = check.PROTECTED[template]
+            for path in paths:
+                self.assertTrue(ctv.matches(folder + path, globs), path)
 
     def test_shipped_files_keep_the_rules(self):
         def text(name):
             return (KIT_ROOT / name).read_text(encoding="utf-8")
 
-        self.assertEqual(list(check.check_gitignore(text(".gitignore"))), [])
-        self.assertEqual(list(check.check_wiring(text("justfile"), text("lefthook.yml"))), [])
+        self.assertEqual(list(check.check_justfile(text("justfile"))), [])
+        self.assertEqual(list(check.check_lefthook("", text("lefthook.yml"))), [])
 
 
 class CheckTests(unittest.TestCase):
@@ -108,45 +130,110 @@ class CheckTests(unittest.TestCase):
             with self.subTest(path):
                 self.assertIs(bool(list(check.check_secrets([path]))), expected)
 
-    def test_gitignore_needs_the_exact_line(self):
-        full = "\n".join(check.REQUIRED_IGNORES)
-        self.assertEqual(list(check.check_gitignore(full)), [])
-        commented = full.replace("*.tfstate\n", "# *.tfstate\n", 1)
-        self.assertEqual(len(list(check.check_gitignore(commented))), 1)
+    def test_gitignore(self):
+        def problems(source, pattern="*", folders=("", "a")):
+            return list(
+                check.check_gitignore(folders, lambda paths: {p: (source, pattern) for p in paths})
+            )
 
-    def test_terraform(self):
-        lock = check.TERRAFORM_LOCK
+        self.assertEqual(problems(".gitignore"), [])
+        self.assertEqual(problems("parent/.gitignore"), [])
+        every = len(check.REQUIRED_IGNORES)
+        # この端末だけの設定と、打ち消しは、数えない。
+        for source, pattern in (
+            (str(Path.home() / ".gitignore"), "*"),
+            (".git/info/exclude", "*"),
+            (".gitignore", "!*"),
+        ):
+            with self.subTest(source=source, pattern=pattern):
+                self.assertEqual(len(problems(source, pattern)), every)
+        self.assertEqual(len(list(check.check_gitignore([""], lambda _: {}))), every)
+
+    def test_configurations(self):
+        def found(files):
+            return check.configurations(list(files), files.get)
+
+        module = 'module "a" {\n  source = "%s"\n}\n'
         cases = [
-            (["main.tf", lock], 0),
-            (["main.tf.json", lock], 0),
-            (["modules/a/main.tf", lock], 1),
-            (["main.tf", "modules/a/" + lock], 1),
-            ([], 2),
+            ({"main.tf": ""}, [""]),
+            ({"main.tf.json": '{"module": {"a": {"source": "./m"}}}', "m/a.tf": ""}, [""]),
+            ({"a/main.tf": module % "../m", "b/main.tf": "", "m/main.tf": ""}, ["a", "b"]),
+            ({"main.tf": 'module "a" { source = "./m/" }', "m/main.tf": ""}, [""]),
+            ({"main.tf": "# " + module.replace("\n", " ") % "./m", "m/main.tf": ""}, ["", "m"]),
+            ({"main.tf": "/*\n" + module % "./m" + "*/", "m/main.tf": ""}, ["", "m"]),
+            ({"main.tf": 'x = "https://a" # b\n' + module % "./m", "m/main.tf": ""}, [""]),
+            ({"main.tf": module % "hashicorp/m", "m/main.tf": ""}, ["", "m"]),
+            ({"main.tf": module % "../outside"}, [""]),
+            ({"main.tf": "", "examples/e/main.tf": module % "../.."}, ["examples/e"]),
+            (
+                {
+                    "c/main.tf": "",
+                    "c/tests/t.tftest.hcl": module % "./tests/s",
+                    "c/tests/s/m.tf": "",
+                },
+                ["c"],
+            ),
+            ({"README.md": ""}, []),
         ]
         for files, expected in cases:
             with self.subTest(files):
-                self.assertEqual(len(list(check.check_terraform(files, lambda _: True))), expected)
-        # 索引に残っていても、作業ツリーから消えていれば validate は何も見ない。
-        self.assertEqual(len(list(check.check_terraform(["main.tf", lock], lambda _: False))), 2)
+                self.assertEqual(found(files), expected)
 
-    def test_wiring(self):
-        good = "import '.kit/kit.just'\n\ncheck: kit-check check-local\n"
-        extends = "extends:\n  - .kit/lefthook.yml\n"
+    def test_locks(self):
+        lock = check.TERRAFORM_LOCK
+        self.assertEqual(list(check.check_locks([lock, "a/" + lock], ["", "a"])), [])
+        self.assertEqual(len(list(check.check_locks([lock], ["", "a"]))), 1)
+        self.assertEqual(len(list(check.check_locks([lock], []))), 1)
+
+    def test_justfile(self):
+        good = "import '.kit/kit.just'\n\ncheck: kit-check check-local\n\ncheck-local:\n"
         cases = [
-            (good, extends, 0),
-            (good.replace("'", '"') + "x: # note\n", "extends: ['.kit/lefthook.yml', a.yml]\n", 0),
-            (good, "# note\nextends:\n  # mine\n  - own.yml\n  - '.kit/lefthook.yml' # kit\n", 0),
-            ("# " + good, extends, 1),
-            (good.replace("import", "import?"), extends, 1),
-            (good.replace("kit-check", "kit-check-not"), extends, 1),
-            (good.replace("kit-check check-local", "check-local # kit-check"), extends, 1),
-            (good, "extends:\n  - own.yml\n# .kit/lefthook.yml\n", 1),
-            (good, "pre-commit:\n  jobs:\n    - run: cat .kit/lefthook.yml\n", 1),
-            ("", "", 3),
+            (good, 0),
+            (good.replace("'", '"') + "x: # note\n", 0),
+            ("# " + good, 1),
+            (good.replace("import", "import?"), 1),
+            (good.replace("kit-check", "kit-check-not"), 1),
+            (good.replace("kit-check check-local", "check-local # kit-check"), 1),
+            (good.replace("check-local:", "check-local := 'a'"), 1),
+            (good.replace("check-local:", "check-local: test"), 0),
+            ("", 3),
         ]
-        for justfile, lefthook, expected in cases:
-            with self.subTest(justfile=justfile, lefthook=lefthook):
-                self.assertEqual(len(list(check.check_wiring(justfile, lefthook))), expected)
+        for text, expected in cases:
+            with self.subTest(text):
+                self.assertEqual(len(list(check.check_justfile(text))), expected)
+
+    def test_lefthook_in_the_root(self):
+        cases = [
+            ("extends:\n  - .kit/lefthook.yml\n", 0),
+            ("extends: ['.kit/lefthook.yml', a.yml]\n", 0),
+            ("# note\nextends:\n  # mine\n  - own.yml\n  - '.kit/lefthook.yml' # kit\n", 0),
+            ("extends:\n  - own.yml\n# .kit/lefthook.yml\n", 1),
+            ("pre-commit:\n  jobs:\n    - run: cat .kit/lefthook.yml\n", 1),
+            ("", 1),
+        ]
+        for text, expected in cases:
+            with self.subTest(text):
+                self.assertEqual(len(list(check.check_lefthook("", text))), expected)
+
+    def test_lefthook_for_a_folder(self):
+        def job(root, command):
+            return f"    - name: x\n      root: {root}\n      run: {command}\n"
+
+        kit = "just --justfile .kit/kit.just --working-directory . kit-check"
+        files, local = "uv run .kit/check.py", "just check-local"
+        head = "pre-commit:\n  jobs:\n"
+        cases = [
+            (head + "".join(job("a/b/", run) for run in (files, kit, local)), 0),
+            (head + job('"a/b"', f"{files} && {kit} && {local}"), 0),
+            (head + job("a/b/", files) + job("a/b/", kit) + job("a/c/", local), 1),
+            # 引数つきの呼び出しは、ファイルの検査ではない
+            (head + job("a/b/", files + " fmt") + job("a/b/", f"{kit} && {local}"), 1),
+            (head + job("a/", f"{files} && {kit} && {local}"), 3),
+            ("", 3),
+        ]
+        for text, expected in cases:
+            with self.subTest(text):
+                self.assertEqual(len(list(check.check_lefthook("a/b", text))), expected)
 
     def test_kit_files(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -154,6 +241,8 @@ class CheckTests(unittest.TestCase):
             content = b"a\nb\n"
             lock = "schemaVersion: 1\ntemplates:\n"
             for template, (prefix, paths) in check.PROTECTED.items():
+                if template == check.KIT:
+                    part = lock
                 lock += f"- name: {template}\n  version: 1.0.0\n  managed:\n"
                 for path in paths:
                     target = root / prefix / path
@@ -174,9 +263,19 @@ class CheckTests(unittest.TestCase):
             self.assertEqual(len(problems()), 1)
             rules.unlink()
             self.assertEqual(len(problems()), 1)
+            # 部品だけなら、キットのファイルは求めない。キットの記録だけが消えたら落とす。
+            rules.write_bytes(content)
+            workflows = check.PROTECTED[check.KIT][1]
+            self.assertIn("not recorded", problems(part)[0])
+            for path in workflows:
+                (root / path).unlink()
+            self.assertEqual(problems(part), [])
+            for path in workflows:
+                (root / path).write_bytes(content)
+            rules.unlink()
             # `--local` は記録を managed から外す。
             kept = "".join(
-                line for line in lock.splitlines(True) if not line.startswith("    .kit/rules.md:")
+                line for line in lock.splitlines(True) if not line.startswith("    rules.md:")
             )
             self.assertIn("not recorded", problems(kept)[0])
 

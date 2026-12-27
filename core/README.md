@@ -13,6 +13,7 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 | 既存コードに機能を足す前に実装手順を決めたい                       | [plans](plans/README.md)                         | —                                                                                      |
 | 新しいリポジトリの仕様、技術、実装順を決めたい                     | [repo-plans](repo-plans/README.md)               | —                                                                                      |
 | 小さな AWS/Terraform のリポジトリを、規約と検査つきで始めたい      | [kit-terraform-aws](kit-terraform-aws/README.md) | —                                                                                      |
+| 既にある Terraform のリポジトリやフォルダに、検査を足したい        | [terraform-checks](terraform-checks/README.md)   | —                                                                                      |
 | 複数プランに分かれる変更の順序と経緯を追いたい                     | [threads](threads/README.md)                     | —                                                                                      |
 | 技術を学ぶためのリポジトリを作りたい                               | [learning-template](learning-template/README.md) | —                                                                                      |
 | 複数の部品が連動する仕組みを題材に学びたい                         | [applied-quiz](applied-quiz/README.md)           | —                                                                                      |
@@ -25,11 +26,12 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 
 ### キット系
 
-技術が決まっている新しいリポジトリを、規約とそれを守らせる検査がそろった状態で始める。
+技術が決まっているリポジトリに、規約とそれを守らせる検査を入れる。新しく始めるならキット（`kit-*`）、既にあるなら検査の部品を使う。
 
-| テンプレート                                     | 使う場面                                                                                                                               | 使わない場面（→代わり）                                                                                                                                                                                                                                 |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [kit-terraform-aws](kit-terraform-aws/README.md) | （試験的）小さな AWS/Terraform のリポジトリを始めるとき。`plans` と `decisions`、pre-commit と CI の検査、新しい版の通知が一緒に入る。 | 技術や仕様が未定なら、先に [repo-plans](repo-plans/README.md) で決める。既にあるリポジトリに計画や記録の置き場だけを足すなら [plans](plans/README.md)・[decisions](decisions/README.md) を単独で入れる。複数の Terraform 構成を持つリポジトリは対象外。 |
+| テンプレート                                     | 使う場面                                                                                                                                                             | 使わない場面（→代わり）                                                                                                                                                                                                                                              |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [kit-terraform-aws](kit-terraform-aws/README.md) | （試験的）小さな AWS/Terraform のリポジトリを始めるとき。`plans` と `decisions`、pre-commit と CI の検査、新しい版の通知が一緒に入る。                               | 技術や仕様が未定なら、先に [repo-plans](repo-plans/README.md) で決める。既に Terraform の構成があるなら [terraform-checks](terraform-checks/README.md)。計画や記録の置き場だけを足すなら [plans](plans/README.md)・[decisions](decisions/README.md) を単独で入れる。 |
+| [terraform-checks](terraform-checks/README.md)   | （試験的）既にある Terraform のリポジトリか、その中の 1 フォルダに検査を足すとき。今との差分を一覧で見て、1 つずつ合わせる。構成は複数でもよく、クラウドは問わない。 | 新しく始める AWS/Terraform のリポジトリなら [kit-terraform-aws](kit-terraform-aws/README.md)（この部品も一緒に入る）。                                                                                                                                               |
 
 ### 計画系
 
@@ -59,7 +61,7 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 
 ### 系統をまたぐ使い分け
 
-- 新しいリポジトリの技術が決まっていなければ [repo-plans](repo-plans/README.md) で決め、AWS/Terraform に決まったら [kit-terraform-aws](kit-terraform-aws/README.md) を入れる。初めから決まっていればキットから始める。
+- 新しいリポジトリの技術が決まっていなければ [repo-plans](repo-plans/README.md) で決め、AWS/Terraform に決まったら [kit-terraform-aws](kit-terraform-aws/README.md) を入れる。初めから決まっていればキットから始める。既に構成があるなら [terraform-checks](terraform-checks/README.md) だけを入れる。
 - 設計判断の採否と理由は [decisions](decisions/README.md)、その判断を実装するための手順と作業分割は [plans](plans/README.md) に書く。
 - 練習中に組み立て方を選んだ理由は [applied-quiz](applied-quiz/README.md) の練習記録に残す。実際のリポジトリで採用・不採用にした設計の理由は [decisions](decisions/README.md) に残す。
 - 複数プランをまたぐ仕様変更や手戻りの経緯は [threads](threads/README.md) に書く。恒久的な設計判断は [decisions](decisions/README.md) に記録し、スレッドから参照する。
@@ -110,7 +112,7 @@ skill-tools templates update <name>              # 新しい版を取り込む
 
 ### 手でコピーする
 
-[キット系](#キット系)は手でのコピーに対応しない（理由は各キットの導入ガイド）。
+[キット系](#キット系)は手でのコピーに対応しない。配られたファイルが書き換えられていないかを、導入の記録と比べて検査するため。
 
 `README.md`・`CHANGELOG.md`・`template.toml` は配らない。ほかに配らないものと置き場所は、各テンプレートの README（リポジトリのルートに置くものは導入ガイド）にある。更新は、`CHANGELOG.md` を見て自分で取り込む。
 

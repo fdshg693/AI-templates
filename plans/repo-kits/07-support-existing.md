@@ -32,9 +32,9 @@ type: Plan Step
 ### 部品の切り出し
 
 - `includes` の `to` に `.` は使えないが、`.kit` なら使える。上流が持つ検査はもともと `.kit/` にまとまっているので、フォルダごと部品にする。ワークフローと、導入先が書き換えるファイルはキットに残す。
-- `check.py` が照合するファイルは、導入の記録から決める。`terraform-checks` の記録は常に求める。`kit-terraform-aws` の記録があれば、ワークフロー・`plans`・`decisions` も今までどおり求める。`kit-plans`・`kit-decisions` も同じ条件で動かす。
+- `check.py` が照合するファイルは、導入の記録から決める。`terraform-checks` の記録は常に求める。`kit-terraform-aws` の記録があれば、ワークフロー・`plans`・`decisions` も今までどおり求める。プランと設計判断の lint（`kit-records` にまとめた）も同じ条件で動かす。
 - キットの記録だけが消えると、検査が黙って減る。`kit-check.yml` があるのにキットの記録が無ければ落とす。
-- `kit-setup` は、lock の作成と pre-commit の導入に分ける。`lefthook install` は、設定の無いリポジトリでは Git のルートに `lefthook.yml` を新しく作るため、既存のリポジトリでは使う方を選べるようにする。
+- `kit-setup` は、lock の作成（`kit-lock`）と pre-commit の導入（`kit-hooks`）に分ける。`lefthook install` は、設定の無いリポジトリでは Git のルートに `lefthook.yml` を新しく作るため、既存のリポジトリでは使う方を選べるようにする。
 - `rules.md` の `plans/`・`decisions/` に関する行は、キットで入れたときだけの規約と分かるように書く。「構成はルートに 1 つだけ」「参照していないモジュールは検査されない」も、新しい判定に合わせて直す。
 - キットを入れたリポジトリはまだ無いので、移行の手順は要らない。版の上げ幅は `VERSIONING.md` に従って決める。
 
@@ -43,6 +43,7 @@ type: Plan Step
 - 今の検査は、構成がルートに 1 つある前提。既存のフォルダに入れると、キットが置いたダミーの `main.tf` だけを検証し、`terraform/` の本物を見ないまま通りうる。
 - 追跡している `.tf` があり、ほかの構成から `source = "./…"`・`"../…"` で参照されていないフォルダを、すべて構成とみなす。それぞれに provider の lock の追跡を求め、`init` と `validate` を行う。どこからも参照されていないモジュールは、lock が無いことで落ちる。今は README に「検査されない」と書いてある限界も無くなる。
 - 構成が 1 つも無ければ落とす。
+- 参照は文字列で見つけるので、モジュールでない `source = "../…"` を参照と取り違えうる。`init` が実際に読み込んだフォルダの一覧（`modules.json`）と照合し、どの構成にも読まれなかった `.tf` のフォルダがあれば落とす。
 - 検出と繰り返しは Python に置き、`kit.just` からは 1 行で呼ぶ。`kit.just` に Windows 用のシェルを設定すると、導入先の `justfile` の `set windows-shell` と重複してエラーになるため。
 
 ### 整形の検査
@@ -92,6 +93,13 @@ type: Plan Step
 - 今ある 25 件の例は残す。`no-root-configuration` は新しい判定に合わせて直す。
 - ジョブの制限時間は 15 分。新しい例も並列で流し、長くなりすぎないようにする。
 
+## 計画との差分
+
+- S3 の backend を初期化済みのフォルダでは、`init -backend=false` も AWS の認証を求めて落ちる（Terraform 1.17.3 で確認）。普段 `plan` を使う端末で pre-commit が通らなくなるので、検査は `TF_DATA_DIR` を `.terraform/kit-check` に分ける。provider をもう 1 組置く分、ディスクを使う。
+- `kit-lock` だけは、まだ `git add` していない `.tf` も対象にする。導入直後の `just setup` はステージの前に動くため。
+- `infra` の clone での試行は、`.tf` と lock を変えずに通った。コミットは約 3 秒（provider の取得後）。手順書は、`piped: true` が既存の `parallel: true` と衝突しうること、lefthook の版の書き場所、`AGENTS.md` の置き場所などを直した。
+- 部品とキットは、作業単位ごとでなく試行の後にまとめてコミットする。途中でコミットすると、`check_template_versions.py --staged` が、まだ配っていない部品の版を上げるよう求めるため。
+
 ## ルール更新ポイント
 
 - `core/AGENTS.md`: 新規用のキットと部品の分け方（検査の正本は部品に置く）、既存を模した例も `check_kits.py` で流すこと
@@ -101,11 +109,11 @@ type: Plan Step
 
 ## 作業単位
 
-- [ ] `terraform-checks` を切り出し、`kit-terraform-aws` から参照する。`check_readmes.py` が通る最小の README と、`core/README.md` の一覧の行も入れる。今ある例がすべて通る
-- [ ] 構成の自動検出、追跡ファイルだけの `fmt`、`.gitignore` の新しい判定を入れ、例を足す
-- [ ] つなぎの検査と `kit-gaps`、つなぎの例を載せた `guides/adopt.md` を入れ、既存を模した例を足す
-- [ ] `guides/adopt.md` の残りと README・規則・スキルを書き、アンブレラの説明と整形の対象を直す
-- [ ] `infra` の使い捨ての clone で `guides/adopt.md` だけを渡したサブエージェントに合わせさせ、詰まった所を直す
+- [x] `terraform-checks` を切り出し、`kit-terraform-aws` から参照する。`check_readmes.py` が通る最小の README と、`core/README.md` の一覧の行も入れる。今ある例がすべて通る
+- [x] 構成の自動検出、追跡ファイルだけの `fmt`、`.gitignore` の新しい判定を入れ、例を足す
+- [x] つなぎの検査と `kit-gaps`、つなぎの例を載せた `guides/adopt.md` を入れ、既存を模した例を足す
+- [x] `guides/adopt.md` の残りと README・規則・スキルを書き、アンブレラの説明と整形の対象を直す
+- [x] `infra` の使い捨ての clone で `guides/adopt.md` だけを渡したサブエージェントに合わせさせ、詰まった所を直す
 
 ## 進め方
 

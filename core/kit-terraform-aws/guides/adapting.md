@@ -46,7 +46,7 @@ check-local:
 
 ## 規約が合わないとき
 
-`.kit/` は直さない。直しても検査が落ち、更新でも衝突する。上流のキットを直して版を上げるか、キットをやめる。やめるときは `skill-tools templates remove kit-terraform-aws --dry-run` で、消えるものを先に確かめる。
+`.kit/` は直さない。直しても検査が落ち、更新でも衝突する。上流を直して版を上げるか、キットをやめる。やめるときは `skill-tools templates remove kit-terraform-aws --dry-run` で、消えるものを先に確かめる。
 
 ## 新しい版を取り込む
 
@@ -59,9 +59,9 @@ check-local:
 | `could not check` | 動かし直す。続くなら、ログで skill-tools の導入か GitHub への接続を見る                              |
 
 ```bash
-skill-tools templates update kit-terraform-aws --dry-run
-skill-tools templates update kit-terraform-aws           # 規約が厳しくなる版は、作業を読んでから --major を付ける
+skill-tools templates update terraform-checks --dry-run   # ログに出た名前を指定する
+skill-tools templates update terraform-checks             # 規約が厳しくなる版は、作業を読んでから --major を付ける
 just check
 ```
 
-一緒に入った `plans` と `decisions` は、それぞれの名前で更新する。`mise.toml` などの書き換えるファイルには、上流の変更が届かない。道具の版は自分で上げる。
+検査は `terraform-checks`、キットの CI は `kit-terraform-aws`、プランと設計判断は `plans` と `decisions` の名前で、別々に更新する。`mise.toml` などの書き換えるファイルには、上流の変更が届かない。道具の版は自分で上げる。

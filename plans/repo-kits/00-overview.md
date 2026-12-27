@@ -6,7 +6,7 @@ steps: # 上から実行順
   02-research-mechanisms: done
   03-decide-first-kit: done
   04-build-first-kit: done
-  07-support-existing: todo
+  07-support-existing: done
   05-trial: todo
   06-generalize: todo
   99-wrap-up: todo

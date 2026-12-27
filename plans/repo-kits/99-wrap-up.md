@@ -16,5 +16,7 @@ type: Plan Step
   - `plans` は `review` の出力先 `temp/` をコミットしないと書くが、`.gitignore` に足す案内が無い（キットの `.gitignore` には足した）。
   - `plans` の lint が、完了を報告する前でも、最後のステップが `paused` なら「報告済み」と表示する。
 - アンブレラの CI の `repo-kits` ジョブは、GitHub 上でまだ動かしていない。必須のチェックにはしていない（Step 4）。
+- `terraform-checks` は Windows で動かしていない。`just` のレシピに `sh` が要る（Step 7）。
+- 既存に入れたときの CI の例は、コマンドだけを手元で試した。GitHub Actions ではまだ動かしていない（Step 7）。
 
 ## 完了記録
