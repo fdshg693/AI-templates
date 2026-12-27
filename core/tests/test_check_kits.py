@@ -149,6 +149,19 @@ class CheckTests(unittest.TestCase):
                 self.assertEqual(len(problems(source, pattern)), every)
         self.assertEqual(len(list(check.check_gitignore([""], lambda _: {}))), every)
 
+    def test_gitignore_advice_keeps_examples(self):
+        advised = [p for p in check.check_gitignore([""], lambda _: {}) if "`!*.example`" in p]
+        self.assertEqual(len(advised), 1)
+        self.assertIn("add the line `.env.*`", advised[0])
+
+    def test_lock_advice(self):
+        cached = (
+            "Error: registry.terraform.io/hashicorp/azurerm: the cached package does not match any"
+            " of the checksums recorded in\nthe dependency lock file"
+        )
+        self.assertIn("just kit-lock", check.lock_advice(cached))
+        self.assertEqual(check.lock_advice("Error: Reference to undeclared input variable"), "")
+
     def test_configurations(self):
         def found(files):
             return check.configurations(list(files), files.get)

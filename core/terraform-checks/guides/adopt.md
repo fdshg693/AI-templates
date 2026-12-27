@@ -52,15 +52,15 @@
 | 部品を直す       | 導入先の形にも理由があり、ほかの既存リポジトリでも起きる。`.kit/` を直接直さず、テンプレート集の `core/terraform-checks/` を直す |
 | 入れない         | 規約そのものが合わない。例外の設定は無いので、`skill-tools templates remove terraform-checks` で外す                             |
 
-| `[gap]` の行                                  | 合わせ方                                                                                                                                                                        |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `files that may hold secrets are not tracked` | 中身を見てから `git rm --cached` する。push 済みの秘密は取り替える                                                                                                              |
-| `git ignores files that may hold secrets`     | 表示された行を、対象のフォルダの `.gitignore` に足す（無ければ作る）                                                                                                            |
-| `provider locks are tracked`                  | `just --justfile .kit/kit.just --working-directory . kit-lock` を実行し、`git add` する。既にある lock は、記録済みの版を変えずに OS の分を足す。使っていないモジュールなら消す |
-| `files of the template are unchanged`         | 表示されたコマンドで戻す                                                                                                                                                        |
-| `justfile, pre-commit and CI run the checks`  | [つなぎの例](#つなぎの例)を写す                                                                                                                                                 |
-| `terraform fmt`                               | `terraform fmt <path>` で直す。`.tf` が変わるので、`terraform plan` に差分が出ないことを確かめてから取り込む                                                                    |
-| `terraform validate`                          | 表示されたエラーを直す。lock が原因なら、先に lock を合わせる。`.tf` の書き換えが要るなら、この作業に含めず、先に別の変更として直す                                             |
+| `[gap]` の行                                  | 合わせ方                                                                                                                                                                                                        |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `files that may hold secrets are not tracked` | 中身を見てから `git rm --cached` する。push 済みの秘密は取り替える                                                                                                                                              |
+| `git ignores files that may hold secrets`     | 表示された行を、対象のフォルダの `.gitignore` に足す（無ければ作る）。`.env.example` などの例を追跡しているなら、その下に `!*.example` も足す                                                                   |
+| `provider locks are tracked`                  | `just --justfile .kit/kit.just --working-directory . kit-lock` を実行し、`git add` する。既にある lock は、記録済みの版を変えずに OS の分を足す。使っていないモジュールなら消す                                 |
+| `files of the template are unchanged`         | 表示されたコマンドで戻す                                                                                                                                                                                        |
+| `justfile, pre-commit and CI run the checks`  | [つなぎの例](#つなぎの例)を写す                                                                                                                                                                                 |
+| `terraform fmt`                               | `terraform fmt <path>` で直す。`.tf` が変わるので、`terraform plan` に差分が出ないことを確かめてから取り込む                                                                                                    |
+| `terraform validate`                          | 表示されたエラーを直す。lock が原因なら（別の OS だけで作った lock など。`checksums` のエラーになる）、上の行の `kit-lock` で先に合わせる。`.tf` の書き換えが要るなら、この作業に含めず、先に別の変更として直す |
 
 構成のフォルダは動かさない。どこにあっても検査が見つける。
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-28
+
+### Changed
+
+- `.env.*` の行を足すよう知らせるとき、`.env.example` を残す `!*.example` も案内する。
+- 別の OS だけで作った provider の lock で `validate` が落ちたとき、直し方（`just kit-lock`）を表示する。
+
 ## 1.0.0 - 2026-12-28
 
 ### Added
