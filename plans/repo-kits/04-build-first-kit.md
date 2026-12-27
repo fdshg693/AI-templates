@@ -30,8 +30,10 @@ type: Plan Step
 
 ## 決定事項・注意点／落とし穴
 
+- 試作で確かめた形に従う: 上流が持つ検査を CI と pre-commit から直接呼ぶ、`seed` に頼る規約は検査で確かめる、`skill-tools.yaml` は配らない（[Step 2](02-research-mechanisms.md#試して分かった制約とキット側での対処)）。
+- Step 2 で未確認の、実際の GitHub Actions、Linux での `terraform init -lockfile=readonly`、CI への `skill-tools` の導入を確かめる。
 - 含めるテンプレートの中身はキットに写さず、`[[includes]]` で参照する。写すと正本が 2 つになる。
-- 導入先の検査は 1 つのコマンドにまとめ、pre-commit と CI も同じものを呼ぶ。3 か所に別々に書くとずれる。
+- 検査の中身は上流が持つ `.kit/kit.just` の 1 か所に書き、`just check`・pre-commit・CI はそれを呼ぶ。別々に書くとずれる。
 - 規約を厳しくして、通っていたコードが落ちるようになる変更は major にする。
 - 言語とツールの版はアンブレラの `maintenance/docs/dependency-policy.md` に従う。キットの中の版が古くなるので、月次の更新の対象に入れるかを決める。
 - `references/` に置く `AGENTS.md`・`pyproject.toml`・`justfile` を、このリポジトリ自身の設定としてツールが読まないかを確かめる。
