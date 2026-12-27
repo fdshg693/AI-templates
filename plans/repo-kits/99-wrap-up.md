@@ -18,5 +18,7 @@ type: Plan Step
 - アンブレラの CI の `repo-kits` ジョブは、GitHub 上でまだ動かしていない。必須のチェックにはしていない（Step 4）。
 - `terraform-checks` は Windows で動かしていない。`just` のレシピに `sh` が要る（Step 7）。
 - 既存に入れたときの CI の例は、コマンドだけを手元で試した。GitHub Actions ではまだ動かしていない（Step 7）。
+- `agent-log-archive` の provider の lock は 1 つの OS の分しか無く、ほかの OS では、lock を変えない `init` の後の `validate` が落ちる。部品を入れない場合も、`terraform providers lock` で足すかを決める（Step 5）。
+- `skill-tools templates update` は、major を保留したときも終了コード 0 を返す。更新を自動化するなら、終了コードでは保留に気づけない（Step 5）。
 
 ## 完了記録
