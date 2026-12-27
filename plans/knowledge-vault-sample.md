@@ -3,7 +3,7 @@ type: Plan
 status: implementing-in-progress
 steps:
   fix-sample: done
-  wrap-up: todo
+  wrap-up: paused
 ---
 
 # knowledge-vault サンプルの期限切れの修正 実装プラン
@@ -50,8 +50,12 @@ steps:
 
 ## 報告事項
 
-- [ ] `guides/04-lifecycle.md` と `references/vault/AGENTS.md` は「期限切れは検証が警告する」とだけ書いていて、`waiting` が対象外であることに触れていない（プランレビュー）
+- [x] `guides/04-lifecycle.md` と `references/vault/AGENTS.md` は「期限切れは検証が警告する」とだけ書いていて、`waiting` が対象外であることに触れていない（プランレビュー） → 報告のみ
 
 手順: [完了後の後片付け](../../plans/guides/plan-execution.md#完了後の後片付け最後のステップ)
 
 ## 完了記録
+
+- **完了範囲**: 個人用の Acme Notes を `waiting` に変え、ダッシュボードを作り直し、版を 1.0.1 に上げた。
+- **検証結果**: `validate.py --strict` は、`--today` 無し・2026-10-20・2030-01-01 のどれでも 0 で終わった。`gen_schema_doc.py --check`・`check_starters.py`・`check_template_versions.py --staged` も通り、ダッシュボードの再生成で差分は出なかった。
+- **計画との差分**: 差分なし。
