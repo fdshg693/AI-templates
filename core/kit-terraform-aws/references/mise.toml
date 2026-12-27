@@ -1,0 +1,5 @@
+[tools]
+just = "1.59.0"
+lefthook = "2.3.3"
+terraform = "1.17.3"
+uv = "0.13.15"

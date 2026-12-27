@@ -11,5 +11,10 @@ type: Plan Step
 - アンブレラの整形・コミット文・秘密の検査は、ローカルの pre-commit だけで動き、CI には無い。キットとは別に、CI にも入れるかを決める（Step 1）。
 - `plans` を導入した独立リポジトリでは、lint を呼ぶ設定が漏れやすい。`plans` の導入後の案内に足すかを決める（Step 1）。
 - 公開の `main` の `plans` は 2.1.0 で、手元の 2.3.0 はまだ出ていない。GitHub を source にする導入先には、`main` へ入るまで届かない（Step 2）。
+- キットの導入を試して、`plans`・`decisions` 自体の気になる点が 3 つ見つかった。直すかを決める（Step 4）。
+  - `decisions/AGENTS.md` が、導入先に無い `applied-quiz` に触れている。
+  - `plans` は `review` の出力先 `temp/` をコミットしないと書くが、`.gitignore` に足す案内が無い（キットの `.gitignore` には足した）。
+  - `plans` の lint が、完了を報告する前でも、最後のステップが `paused` なら「報告済み」と表示する。
+- アンブレラの CI の `repo-kits` ジョブは、GitHub 上でまだ動かしていない。必須のチェックにはしていない（Step 4）。
 
 ## 完了記録

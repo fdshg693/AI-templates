@@ -1,0 +1,13 @@
+# 配られたファイル。整形すると手元の変更とみなされ、更新で衝突する
+.kit/
+.github/workflows/kit-check.yml
+.github/workflows/kit-update.yml
+plans/AGENTS.md
+plans/CLAUDE.md
+plans/guides/
+plans/references/
+decisions/AGENTS.md
+decisions/CLAUDE.md
+decisions/guides/
+decisions/references/
+skill-tools.templates.lock

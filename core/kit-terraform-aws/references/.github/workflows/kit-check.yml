@@ -1,0 +1,23 @@
+# キットが持つ検査の CI。直接直さない（.kit/rules.md）。ほかの CI は別のファイルに書く。
+# 導入先の justfile を通すと check の書き換えで検査を外せるので、kit.just を直接呼ぶ。
+name: kit-check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: jdx/mise-action@v5
+      # kit.just 自体が書き換えられたときに気づくため、先に単独で呼ぶ
+      - run: uv run --no-project --python 3.13 .kit/check.py
+      - run: just --justfile .kit/kit.just --working-directory . kit-check
+      - run: just check-local

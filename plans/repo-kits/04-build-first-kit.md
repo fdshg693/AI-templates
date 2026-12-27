@@ -69,6 +69,15 @@ type: Plan Step
 - `core/` に置いた時点で配布の一覧に載る。試用が終わるまでは、`description` と README に試験的であることを書く。
 - 版の検査は今 `templates/**` を除外している。キットの版だけが古くなるのを防ぐため、`core/kit-*/` は対象に入れる（除外の一覧は否定を書けない glob なので、例外の持ち方も決める）。`check_versions.py` が読むのは Terraform と uv だけなので、`just`・`lefthook`・action の版は、キットの版を上げるときに手で見直すと `core/AGENTS.md` に書く。
 
+## 実行中に判明した変更
+
+- **検査の呼び方**: `.kit/kit.just` の `kit-check` を空にすると、`kit.just` を直接呼ぶ形でも素通りする。pre-commit と CI は、先に `.kit/check.py` を単独で呼ぶ。
+- **記録から外す回避**: `--local` で `.kit/` のファイルを記録から外すと照合されなくなるので、記録にあることも検査する。
+- **`backend.hcl.example`**: 導入の試行で state の置き場所の渡し方に迷ったため、例を配り、`backend.hcl` は追跡しない形に決めた。`review` の出力先の `temp/` も `.gitignore` に足した。
+- **手でのコピー**: 記録（`skill-tools.templates.lock`）が無いと検査が成り立たないので、対応しない。
+- **CI**: `repo-kits` ジョブを足した。provider の配布元の障害で無関係な PR が止まるため、必須にはしない。
+- **確かめたこと**: 規約を破る例 23 件がすべて狙った理由で落ち、破っていない例 2 件（`.example` と CRLF）は通る。未公開の間の `kit-update` は「needs attention: … is not-in-catalog」になる。GitHub Actions ではまだ動かしていない。
+
 ## ルール更新ポイント
 
 - `core/AGENTS.md`: キットの作り方（部品は参照する、規約には守らせる方法を添える、`check_kits.py` を実行する）
@@ -78,11 +87,11 @@ type: Plan Step
 
 ## 作業単位
 
-- [ ] キット本体を作り、`check_template_versions.py`・`check_readmes.py` と手元での導入・検査を通す（`core/README.md` の一覧への登録を含む）
-- [ ] `check_kits.py` と単体テストを作り、7 つの規約の違反がすべて落ちることを確かめる
-- [ ] README だけを渡したサブエージェントに導入と小さな機能追加をさせ、詰まった所を直す
-- [ ] `core/AGENTS.md`・`core/VERSIONING.md`・2 つのスキルにキットの規則を足す
-- [ ] アンブレラ: CI のジョブ、版の検査の対象、`repo-layout.md` を更新する
+- [x] キット本体を作り、`check_template_versions.py`・`check_readmes.py` と手元での導入・検査を通す（`core/README.md` の一覧への登録を含む）
+- [x] `check_kits.py` と単体テストを作り、7 つの規約の違反がすべて落ちることを確かめる
+- [x] README だけを渡したサブエージェントに導入と小さな機能追加をさせ、詰まった所を直す
+- [x] `core/AGENTS.md`・`core/VERSIONING.md`・2 つのスキルにキットの規則を足す
+- [x] アンブレラ: CI のジョブ、版の検査の対象、`repo-layout.md` を更新する
 
 ## 進め方
 

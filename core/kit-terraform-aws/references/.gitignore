@@ -1,0 +1,28 @@
+# 秘密を含みうるファイル。この節の行は .kit/check.py が必須にしている
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+tfplan
+*.tfplan
+.env
+.env.*
+*.pem
+*.key
+.terraform/
+
+# 値の例は追跡する
+!*.example
+!*.example.*
+
+# state の置き場所。アカウントに固有の名前が入る（例は backend.hcl.example）
+backend.hcl
+
+# エージェントの作業メモ（review スキルの出力先など）
+temp/
+
+# skill-tools が端末ごとに入れるスキル・フックと作業状態
+.claude/
+.skill-tools/
+
+.DS_Store

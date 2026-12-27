@@ -1,0 +1,32 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.0"
+description = "（試験的）小さな AWS/Terraform のリポジトリを、規約と検査がそろった状態で始める。プランと設計判断の運用、pre-commit と CI、新しい版の通知付き。"
+install_to = "."
+source = "references"
+seed = [
+  ".agents/protect-generated.json",
+  ".gitignore",
+  ".prettierignore",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "README.md",
+  "backend.hcl.example",
+  "justfile",
+  "lefthook.yml",
+  "main.tf",
+  "mise.toml",
+]
+after_install = "`mise trust && mise install && mise exec -- just setup`、`git add -A`、`mise exec -- just check` の順に実行する。続けて README.md・AGENTS.md・main.tf を書き換える（手順は templates の core/kit-terraform-aws/guides/adapting.md）。"
+
+[[includes]]
+template = "plans"
+to = "plans"
+
+[[includes]]
+template = "decisions"
+to = "decisions"
+
+[bundle]
+skills = ["review"]
+hooks = ["protect_generated"]

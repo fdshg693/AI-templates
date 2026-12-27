@@ -1,0 +1,25 @@
+# キットに新しい版が出たら、ジョブの失敗で知らせる。直接直さない（.kit/rules.md）。
+# 検査の CI と分けるのは、上流の都合でコミットや PR を止めないため。
+name: kit-update
+
+on:
+  schedule:
+    - cron: "17 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: uv
+      - run: uv tool install --python 3.13 "git+https://github.com/fdshg693/AI-tools.git@main#subdirectory=skill-tools"
+      - run: uv run --no-project --python 3.13 .kit/check_update.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

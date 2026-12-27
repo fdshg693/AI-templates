@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "paths": [
+        ".kit/**",
+        ".github/workflows/kit-check.yml",
+        ".github/workflows/kit-update.yml"
+      ],
+      "source": "the kit-terraform-aws template (put this repository's own checks in check-local of the justfile)",
+      "command": "skill-tools templates update kit-terraform-aws"
+    }
+  ]
+}
