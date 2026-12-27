@@ -463,7 +463,33 @@ class GitTests(PlansCase):
         self.assert_clean("--only", self.root / "foo.md", self.root / "foo/00-overview.md")
 
 
+class DefaultFolderTests(PlansCase):
+    def test_default_folder_is_the_one_of_the_script(self):
+        self.write("a.md", "本文\n")  # no frontmatter: an error that shows the path
+        script = self.root / "lint_plans.py"
+        script.write_bytes((CORE / "plans/lint_plans.py").read_bytes())
+        elsewhere = self.repo / "other"
+        elsewhere.mkdir()
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        for cwd, shown in ((self.repo, Path("plans/a.md")), (elsewhere, self.root / "a.md")):
+            with self.subTest(cwd=cwd):
+                result = subprocess.run(
+                    [sys.executable, str(script)],
+                    cwd=cwd,
+                    env=env,
+                    capture_output=True,
+                    encoding="utf-8",
+                )
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(f"error: {shown}:", result.stdout)
+
+
 class ExampleTests(unittest.TestCase):
+    def test_examples_need_a_folder(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
+            lp.main(["--examples"])
+        self.assertEqual(caught.exception.code, 2)
+
     def test_bundled_examples_have_no_errors(self):
         for folder in ("plans/references", "threads/references/planning"):
             with self.subTest(folder):

@@ -20,7 +20,7 @@
 - 予定外の事実は影響を受けるプラン本文へ直接反映する。progress は詳細な根拠だけを置く場所で、引継ぎ先にしない → [plan-execution.md](guides/plan-execution.md#実行中に必ず行うこと)
 - 気づいたこと・残る課題は、その場で最後のステップの `報告事項` に足す → [plan-writing.md「最後のステップ」](guides/plan-writing.md#最後のステップ99-wrap-upmd)
 - 止める目安に当たったら、中断メモを書いて `paused` にし、ユーザーに報告する → [plan-execution.md「途中で止めるとき」](guides/plan-execution.md#途中で止めるとき)
-- プランを更新したら `lint_plans.py` で整合を確認する → [plan-writing.md「整合性チェック」](guides/plan-writing.md#整合性チェックlint)
+- プランを更新したら `uv run plans/lint_plans.py` で整合を確認する → [plan-writing.md「整合性チェック」](guides/plan-writing.md#整合性チェックlint)
 - 完了したら報告し、ユーザーの了承を得てからプランを削除する → [plan-execution.md「完了後の後片付け」](guides/plan-execution.md#完了後の後片付け最後のステップ)
 
 ### コミット
@@ -29,6 +29,7 @@
 
 - push は含まない。
 - 自分の作業に関係ない変更は一緒にコミットしない。
+- 自分の変更と関係ない理由でコミットだけが通らないときは、`paused` にせず進める → [plan-execution.md「コミットだけが通らないとき」](guides/plan-execution.md#コミットだけが通らないとき)
 
 ## サンプル
 
