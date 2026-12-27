@@ -1,8 +1,8 @@
 ---
 type: Plan
-status: ready
+status: implementing-in-progress
 steps: # 上から実行順
-  01-research-current-gaps: todo
+  01-research-current-gaps: done
   02-research-mechanisms: todo
   03-decide-first-kit: todo
   04-build-first-kit: todo
@@ -56,7 +56,7 @@ steps: # 上から実行順
 | （案）キットもテンプレートの 1 つとして `core/kit-<種類>/` に置き、`skill-tools templates` で配る                            | ルートへの配置（`install_to = "."`）、ほかのテンプレートの同時導入（`[[includes]]`）、スキルとフックの同時導入（`[bundle]`）、更新が既にある。`repo-templates.yaml` の `root` は 1 つなので、別のフォルダでは配れない |
 | （案）ルートの設定は「上流が持つファイル」と「導入先が持つ薄いファイル」に分け、後者から読み込む                             | 更新の判定はファイル単位で、行の自動マージが無い。1 つのファイルに混ぜると、更新のたびに衝突するか、全く更新されないかになる                                                                                          |
 | （案）必ず守る規約は検査（pre-commit と CI）で守らせる。エージェントのフックは早く気づくための補助にし、残りだけを文章にする | フックは `--no-deps`・clone の直後・`claude` 以外のエージェントでは入っていないことがあり、`[bundle]` にも「無くても手順が回るものだけ」という決まりがあるため。文章だけの規約は、守られたかどうかが分からない        |
-| （案）1 つ目は Python の CLI／小さなライブラリ                                                                               | 既存の CLI に実例が多く、外部サービス無しで検査まで試せる                                                                                                                                                             |
+| （案）1 つ目は小さな AWS/Terraform のリポジトリ                                                                              | 直近に 2 件始まり、秘密を含みうるファイルの追跡や規約の導入漏れが実際に起きている。Python の CLI は `tools/` に足すので、独立したリポジトリの需要がほぼ無い（[Step 1](01-research-current-gaps.md#種類の候補)）       |
 
 ## 変更/新規ファイル一覧
 

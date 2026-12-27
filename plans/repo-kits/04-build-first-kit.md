@@ -4,7 +4,7 @@ type: Plan Step
 
 # Step 4: 1 つ目のキットを作る
 
-> [00-overview.md](00-overview.md) の続き。**Step 3 の後に書き直す。** 以下は案 A・Python の CLI を選んだ場合の見込み。
+> [00-overview.md](00-overview.md) の続き。**Step 3 の後に書き直す。** 以下は、Step 1 の前に案 A・Python の CLI を想定して書いた見込み（今の推奨は AWS/Terraform）。
 
 ## やること
 
