@@ -21,6 +21,9 @@ type: Plan Step
 # 試用先のルートで実行する。--repo はアンブレラの clone
 skill-tools templates install usecases --source local --repo <AI の clone> --dry-run
 skill-tools templates install usecases --source local --repo <AI の clone>
+
+# 試用中に直した版を取り込むとき（major なら --major も付ける）
+skill-tools templates update usecases --source local --repo <AI の clone>
 ```
 
 指示の例。言い方はユーザーが自由に変えてよい。普段の頼み方で動くかも試す対象になる。
