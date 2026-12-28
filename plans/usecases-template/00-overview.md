@@ -7,7 +7,7 @@ steps: # 上から実行順
   03-dogfood-templates: done
   04-build-core: done
   05-trial-external: done
-  06-reflect-feedback: in-progress
+  06-reflect-feedback: done
   99-wrap-up: todo
 ---
 
