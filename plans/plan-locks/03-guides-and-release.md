@@ -22,6 +22,7 @@ type: Plan Step
 - 新規: `templates/core/plans/guides/plan-lock.md`
 - 変更: `templates/core/plans/guides/plan-execution.md`・`AGENTS.md`・`README.md`
 - 変更: `templates/core/plans/template.toml`・`CHANGELOG.md`
+- 変更: `templates/usecases/plans.md`・`OVERVIEW.md`（後者は `lint_usecases.py --write` で作り直す）
 
 ## 決定事項・注意点／落とし穴
 
@@ -35,6 +36,8 @@ type: Plan Step
 - ガイドに書く基準: 着手は調査や編集の前に行う。取れなければ作業せず、着手者をユーザーに伝える。放置に見えても自分の判断で奪わない。`paused` にするときは解放する（外部待ちの間に、ほかの端末が進められるように）。
 - 「誰が着手中か」はロック、「どこまで進んだか」は概要の `steps` を正とする。食い違ったら（ロックはあるのに `todo` など）、未 push の進捗があるとみなし、着手者に確かめる。
 - 別の端末に続きを渡すには、解放の前に作業ブランチの push が要る。push はユーザーの指示があってからなので、解放時の警告をユーザーに伝える。
+- 利用者から見た動作が変わるので、同じ変更で `usecases/plans.md` も直す。対象は原因が「進捗がマージまで共有されない」の 2 行（「別の端末の進捗が、まだマージされていない」「同じプランに、別の端末から着手する」）で、どちらも重要度 `高`・`未対応`。改善の候補の最上位にある。
+- 直す前の動作（2026-12-28 に 2 つの clone で確認）: 片方の進捗を別ブランチに push しても、もう片方では `todo` のまま見える。同じプランに両方で着手でき、lint は通り、マージも衝突しない。同じ手順をロックありでやり直し、着手時に気づけることを確かめてから対応度を上げる。
 
 ## ルール更新ポイント
 
@@ -44,6 +47,7 @@ type: Plan Step
 
 - [ ] ガイドと実行手順
 - [ ] README・CHANGELOG・版
+- [ ] 2 つの clone で動かし直し、`usecases/plans.md` の 2 行と一覧を直す
 
 ## 進め方
 

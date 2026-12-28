@@ -8,7 +8,7 @@ steps: # 上から実行順
   04-build-core: done
   05-trial-external: done
   06-reflect-feedback: done
-  99-wrap-up: todo
+  99-wrap-up: paused
 ---
 
 # ユースケース可視化テンプレート 実装プラン - 概要
