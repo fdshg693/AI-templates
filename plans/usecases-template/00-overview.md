@@ -1,8 +1,8 @@
 ---
 type: Plan
-status: ready
+status: implementing-in-progress
 steps: # 上から実行順
-  01-mvp: todo
+  01-mvp: done
   02-confirm-direction: todo
   03-dogfood-templates: todo
   04-build-core: todo
