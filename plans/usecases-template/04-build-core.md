@@ -8,7 +8,7 @@ type: Plan Step
 
 ## やること
 
-Step 3 で確かめた書式と手順を `core/usecases/` に移し、導入できる形（1.0.0、試験的）にする。空のフォルダへ導入して、代表の操作をもう一度通す。Step 2 で残すと決めていれば、このリポジトリの記録を `usecases/` に置く。
+Step 3 で確かめた書式と手順を `core/usecases/` に移し、導入できる形（1.0.0、試験的）にする。空のフォルダへ導入して、代表の操作をもう一度通す。このリポジトリの記録も `usecases/` に置く。
 
 ## 読むべきファイル・実行推奨Grep
 
@@ -31,13 +31,13 @@ Step 3 で確かめた書式と手順を `core/usecases/` に移し、導入で�
 - `core/usecases/` — `scaffold_template.py` で雛形を作る。ガイドは「書く」（`recording`）と「見直す・次の改善を選ぶ」（`reviewing`）の 2 つから始める
 - `core/usecases/references/` — 架空の題材で、対象のファイル 1〜2 個と一覧。5 種の対応度がすべて出るようにする
 - `core/tests/test_lint_usecases.py`
-- `usecases/`（残す場合） — 入口の `AGENTS.md`・`CLAUDE.md`、Step 3 の記録、一覧
+- `usecases/` — 入口の `AGENTS.md`・`CLAUDE.md`、Step 3 の記録、一覧
 
 ### 変更
 
 - `core/README.md` — 「場面から選ぶ」、記録系の表（「（試験的）」を付ける）、系統をまたぐ使い分け
-- ルートの `AGENTS.md`・`README.md`（残す場合）
-- アンブレラの `maintenance/docs/repo-layout.md`（残す場合。アンブレラ側のコミット）
+- ルートの `AGENTS.md`・`README.md`
+- アンブレラの `maintenance/docs/repo-layout.md`（アンブレラ側のコミット）
 
 ## 決定事項・注意点／落とし穴
 
@@ -49,7 +49,7 @@ Step 3 で確かめた書式と手順を `core/usecases/` に移し、導入で�
 - **改善の選び方**: ガイドには、まず重要度 `高` の `未対応`・`一部`、次に `高` の `未確認`（先に確かめる）、という見る順だけを書く。点数の計算はしない。根拠の無い細かい順位が付くため。
 - **計画との連携**: `plans` があればそこへ渡すが、無くても手順が終わるように書く。`[bundle]` と `[[includes]]` は使わない。
 - **更新のきっかけ**: `after_install` で、導入先のルートの `AGENTS.md` に「利用者から見た動作を変えたら、同じ変更で `usecases/` を直す」と 1 行足すよう案内する。これが無いと ASIS が古くなる。
-- **スターターは作らない**: 積み重なった状態の例は、ルートの `usecases/` で足りる。残さないと決めた場合は、要るかを Step 6 で決める。
+- **スターターは作らない**: 積み重なった状態の例は、ルートの `usecases/` で足りる。
 - `usecases/` の `AGENTS.md` には、`core/usecases/` への案内と lint のコマンドだけを書く。
 
 ## ルール更新ポイント
@@ -59,7 +59,7 @@ Step 3 で確かめた書式と手順を `core/usecases/` に移し、導入で�
 ## 作業単位
 
 - [ ] `core/usecases/` 一式・lint のテスト・選び方ガイドを作り、実験用フォルダに導入して代表の操作をやり直し、template-review の指摘まで直してからコミットする（1.0.0 をコミットした後に直すと版を上げないと検査が落ち、ガイドへの登録が無くても落ちるため）
-- [ ] このリポジトリの記録と導線を足す（残す場合）
+- [ ] このリポジトリの記録と導線を足す
 - [ ] アンブレラの `repo-layout.md` を直し、ポインタを更新する
 
 完了条件は、次がすべて通ること。
@@ -70,7 +70,7 @@ uv run .claude/skills/template-review/scripts/inspect_template.py core/usecases
 uv run core/check_readmes.py
 uv run core/check_template_versions.py
 uv run python -m unittest discover -s core/tests
-uv run core/usecases/lint_usecases.py usecases   # 記録を残す場合
+uv run core/usecases/lint_usecases.py usecases
 ```
 
 ## 進め方

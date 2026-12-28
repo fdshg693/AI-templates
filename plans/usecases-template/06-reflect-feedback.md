@@ -21,7 +21,7 @@ type: Plan Step
 
 - `core/usecases/` — 直す項目による。`template.toml` と `CHANGELOG.md` は必ず変わる
 - `core/tests/test_lint_usecases.py` — lint を変えた場合
-- `usecases/` — 書式が変わった場合（残している場合）
+- `usecases/` — 書式が変わった場合
 - `core/README.md` — 対象範囲が変わった場合と、「（試験的）」を外す場合
 
 ## 決定事項・注意点／落とし穴
