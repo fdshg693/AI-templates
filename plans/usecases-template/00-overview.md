@@ -5,7 +5,7 @@ steps: # 上から実行順
   01-mvp: done
   02-confirm-direction: done
   03-dogfood-templates: done
-  04-build-core: todo
+  04-build-core: in-progress
   05-trial-external: todo
   06-reflect-feedback: todo
   99-wrap-up: todo
