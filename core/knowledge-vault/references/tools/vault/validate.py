@@ -5,7 +5,7 @@
 """vault のフロントマターをスキーマ（schema.py）と配置ルールで検証する.
 
 - エラー（型・許容値・必須キー・フォルダ名/ファイル名との不一致・台帳との二重登録）があれば終了コード1。
-- 警告（幅の無い score、期限切れの next_due、参照先キーが無い、派生文書の同期漏れ等）は --strict のときだけ失敗。
+- 警告（幅の無い score、期限切れの next_due、参照先キーが無い、同じ名称の重複、派生文書の同期漏れ等）は --strict のときだけ失敗。
 - stdout には問題のあったファイルのパスだけを出す。内容は stderr、一覧は --summary。
 
     uv run tools/vault/validate.py [--summary] [--strict] [--today YYYY-MM-DD] [--root DIR]

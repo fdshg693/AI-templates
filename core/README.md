@@ -8,21 +8,22 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 
 ### 場面から選ぶ
 
-| 場面                                                               | テンプレート                                     | スターター                                                                             |
-| ------------------------------------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| 既存コードに機能を足す前に実装手順を決めたい                       | [plans](plans/README.md)                         | —                                                                                      |
-| 新しいリポジトリの仕様、技術、実装順を決めたい                     | [repo-plans](repo-plans/README.md)               | —                                                                                      |
-| 小さな AWS/Terraform のリポジトリを、規約と検査つきで始めたい      | [kit-terraform-aws](kit-terraform-aws/README.md) | —                                                                                      |
-| 既にある Terraform のリポジトリやフォルダに、検査を足したい        | [terraform-checks](terraform-checks/README.md)   | —                                                                                      |
-| 複数プランに分かれる変更の順序と経緯を追いたい                     | [threads](threads/README.md)                     | —                                                                                      |
-| 技術を学ぶためのリポジトリを作りたい                               | [learning-template](learning-template/README.md) | —                                                                                      |
-| 複数の部品が連動する仕組みを題材に学びたい                         | [applied-quiz](applied-quiz/README.md)           | —                                                                                      |
-| 外国語会話などの練習ログを添削して次の題材を出してほしい           | [practice-review](practice-review/README.md)     | —                                                                                      |
-| 調査や比較の記録を継続して集め、あとから検索したい                 | [knowledge-vault](knowledge-vault/README.md)     | [knowledge-vault-daily-life](../starter/knowledge-vault-daily-life/STARTER.md)         |
-| OSS を読んで貢献する過程のメモ、AI の回答、学びを残したい          | [oss-notes](oss-notes/README.md)                 | —                                                                                      |
-| 設計で何を採用したかと理由をあとから確認したい                     | [decisions](decisions/README.md)                 | [decisions-web-service](../starter/decisions-web-service/STARTER.md)                   |
-| 独り語りや対談の台本を音声化ツールへ渡したい                       | [spoken-script](spoken-script/README.md)         | [spoken-script-personal-podcast](../starter/spoken-script-personal-podcast/STARTER.md) |
-| 分かっている断片から案を並行して探索し、根拠と次の検証を整理したい | [idea-exploration](idea-exploration/README.md)   | —                                                                                      |
+| 場面                                                                                | テンプレート                                     | スターター                                                                             |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| 既存コードに機能を足す前に実装手順を決めたい                                        | [plans](plans/README.md)                         | —                                                                                      |
+| 新しいリポジトリの仕様、技術、実装順を決めたい                                      | [repo-plans](repo-plans/README.md)               | —                                                                                      |
+| 小さな AWS/Terraform のリポジトリを、規約と検査つきで始めたい                       | [kit-terraform-aws](kit-terraform-aws/README.md) | —                                                                                      |
+| 既にある Terraform のリポジトリやフォルダに、検査を足したい                         | [terraform-checks](terraform-checks/README.md)   | —                                                                                      |
+| 複数プランに分かれる変更の順序と経緯を追いたい                                      | [threads](threads/README.md)                     | —                                                                                      |
+| 技術を学ぶためのリポジトリを作りたい                                                | [learning-template](learning-template/README.md) | —                                                                                      |
+| 複数の部品が連動する仕組みを題材に学びたい                                          | [applied-quiz](applied-quiz/README.md)           | —                                                                                      |
+| 外国語会話などの練習ログを添削して次の題材を出してほしい                            | [practice-review](practice-review/README.md)     | —                                                                                      |
+| 調査や比較の記録を継続して集め、あとから検索したい                                  | [knowledge-vault](knowledge-vault/README.md)     | [knowledge-vault-daily-life](../starter/knowledge-vault-daily-life/STARTER.md)         |
+| OSS を読んで貢献する過程のメモ、AI の回答、学びを残したい                           | [oss-notes](oss-notes/README.md)                 | —                                                                                      |
+| 設計で何を採用したかと理由をあとから確認したい                                      | [decisions](decisions/README.md)                 | [decisions-web-service](../starter/decisions-web-service/STARTER.md)                   |
+| アプリや CLI が利用者の目的にどこまで応えているかを記録し、次に改善する所を選びたい | [usecases](usecases/README.md)                   | —                                                                                      |
+| 独り語りや対談の台本を音声化ツールへ渡したい                                        | [spoken-script](spoken-script/README.md)         | [spoken-script-personal-podcast](../starter/spoken-script-personal-podcast/STARTER.md) |
+| 分かっている断片から案を並行して探索し、根拠と次の検証を整理したい                  | [idea-exploration](idea-exploration/README.md)   | —                                                                                      |
 
 ### キット系
 
@@ -57,12 +58,14 @@ AI コーディングエージェント（AGENTS.md / CLAUDE.md）と一緒に�
 | [decisions](decisions/README.md)               | リポジトリの設計判断を、何を決めたかと理由を添えて1判断＝1ファイルの ADR に残すとき。採否の状態と置き換え関係を検査できる。                                                                            | 調査・比較の過程を長期にわたって蓄積するなら [knowledge-vault](knowledge-vault/README.md)。                                                                                                                                 |
 | [idea-exploration](idea-exploration/README.md) | 企画や業務改善の案を並行して掘り、派生・合流・比較を経て検証や実装計画へ渡すとき。                                                                                                                     | 判断の採否を残すなら [decisions](decisions/README.md)、長期にわたる調査記録の蓄積なら [knowledge-vault](knowledge-vault/README.md)、実行手順の計画なら [plans](plans/README.md) または [repo-plans](repo-plans/README.md)。 |
 | [oss-notes](oss-notes/README.md)               | OSS を読んで学び、Issue や PR に取り組む過程を OSS ごとに残すとき。読んだ内容のメモ、確認状態つきの AI の回答、作業メモ、出典つきの学びの書式と、検査・振り返りの一覧を使える。                        | 対象を限定しない調査・比較の記録を蓄積して検索するなら [knowledge-vault](knowledge-vault/README.md)。                                                                                                                       |
+| [usecases](usecases/README.md)                 | （試験的）アプリ・CLI・テンプレートなど利用者がいるものについて、利用者が達成したいことを状況ごとに分け、重要度と今の対応度を記録するとき。一覧の生成と検査、次の改善の選び方を使える。                | 選んだ改善の手順を決めるなら [plans](plans/README.md)、設計の採否と理由を残すなら [decisions](decisions/README.md)、まだ無いものの案を探るなら [idea-exploration](idea-exploration/README.md)。                             |
 | [spoken-script](spoken-script/README.md)       | 独り語りや対談を Markdown の台本にして音声化するとき。雛形、任意のコレクション所属の検証、話者と発話の JSON 抽出を使える。                                                                             | 音声化やコレクション管理が不要な原稿の下書きなら、普段の文書やメモで足りる。                                                                                                                                                |
 
 ### 系統をまたぐ使い分け
 
 - 新しいリポジトリの技術が決まっていなければ [repo-plans](repo-plans/README.md) で決め、AWS/Terraform に決まったら [kit-terraform-aws](kit-terraform-aws/README.md) を入れる。初めから決まっていればキットから始める。既に構成があるなら [terraform-checks](terraform-checks/README.md) だけを入れる。
 - 設計判断の採否と理由は [decisions](decisions/README.md)、その判断を実装するための手順と作業分割は [plans](plans/README.md) に書く。
+- 今あるものが利用者の目的にどこまで応えているかは [usecases](usecases/README.md) に今の状態だけを書き、そこから選んだ改善の手順は [plans](plans/README.md)、対応しないと決めた設計上の理由を詳しく残すなら [decisions](decisions/README.md) に書く。
 - 練習中に組み立て方を選んだ理由は [applied-quiz](applied-quiz/README.md) の練習記録に残す。実際のリポジトリで採用・不採用にした設計の理由は [decisions](decisions/README.md) に残す。
 - 複数プランをまたぐ仕様変更や手戻りの経緯は [threads](threads/README.md) に書く。恒久的な設計判断は [decisions](decisions/README.md) に記録し、スレッドから参照する。
 - 特定の OSS のコードを読み、Issue や PR に取り組む過程の記録は [oss-notes](oss-notes/README.md)、技術そのものを手を動かして学ぶリポジトリの構造は [learning-template](learning-template/README.md) を使う。自分のリポジトリの実装手順は [plans](plans/README.md) に書く。
@@ -118,7 +121,7 @@ skill-tools templates update <name>              # 新しい版を取り込む
 
 ### 整形ツールの対象から外す
 
-配られたファイルを導入先の Prettier や ruff が整形すると、手元の変更とみなされ、次に上流が変わったときに不要な衝突になる。導入したら、書き換えないファイルと `AGENTS.md` を対象から外してからコミットする。自分で書くプランや記録は外さなくてよい。plans の例:
+配られたファイルを導入先の Prettier や ruff が整形すると、手元の変更とみなされ、次に上流が変わったときに不要な衝突になる。導入したら、書き換えないファイルと `AGENTS.md` を対象から外してからコミットする。自分で書くプランや記録は外さなくてよい（[usecases](usecases/README.md) だけは、記録も外す）。plans の例:
 
 ```text
 # .prettierignore
@@ -131,7 +134,7 @@ plans/references/
 ```toml
 # pyproject.toml
 [tool.ruff]
-extend-exclude = ["plans/lint_plans.py"]
+extend-exclude = ["plans/lint_plans.py", "plans/plan_lock.py"]
 force-exclude = true
 ```
 

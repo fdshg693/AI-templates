@@ -19,17 +19,11 @@ from __future__ import annotations
 
 import argparse
 import sys
-import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
 from schema import ENTITY_STATUS, SCOPES, TRIAGE_STATUS, ExclusionScope, exclusion_of
-from vaultlib import ROOT, configure_stdio, emit_paths, load_vault, log
-
-
-def normalize(text: str) -> str:
-    text = unicodedata.normalize("NFKC", text).casefold()
-    return "".join(ch for ch in text if ch.isalnum())
+from vaultlib import ROOT, configure_stdio, emit_paths, load_vault, log, normalize
 
 
 @dataclass

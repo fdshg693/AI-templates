@@ -3,7 +3,7 @@
 - vault を読むコードはすべて ``load_vault()`` を使い、独自にフロントマターをパースしない。
 - 1ファイルの記入ミスで全体を止めないよう、検証の問題は例外にせず ``Vault.issues`` に集める。
   問題のあるファイルも、読めた範囲の ``data`` と ``body`` は返す（``ok`` が False になる）。
-- 他ファイルや今日の日付に依存する検査（キー参照の存在、台帳と生きたフォルダの二重登録、
+- 他ファイルや今日の日付に依存する検査（キー参照の存在、台帳と生きたフォルダの二重登録、同じ名称の重複、
   期限切れの next_due、要約に畳んだイベントログの残り・リンク切れ、派生文書の同期漏れ）もここで行う。
 - 索引（SQLite）には依存しない。CLI は常に正本の Markdown を直接読む。
 """
@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterator
@@ -317,6 +318,45 @@ def _due_date(value: Any) -> dt.date | None:
     return None
 
 
+def normalize(text: str) -> str:
+    """名称の照合用に、表記の違い（全角・大文字・空白・記号）をならす."""
+    text = unicodedata.normalize("NFKC", text).casefold()
+    return "".join(ch for ch in text if ch.isalnum())
+
+
+def _check_duplicate_names(vault: Vault) -> list[Issue]:
+    """同じ scope で名称・キー・別名が一致する、キーの違うエンティティと台帳エントリ."""
+    issues: list[Issue] = []
+    # (scope, 正規化した名称) -> [(キー, パス)]。台帳を先に入れ、警告は生きたフォルダの側に出す
+    seen: dict[tuple[str | None, str], list[tuple[str | None, str]]] = {}
+
+    def names(title: Any, key: Any, aliases: Any) -> set[str]:
+        values = [title, key, *(aliases or [])]
+        return {n for v in values if isinstance(v, str) and (n := normalize(v))}
+
+    for doc, entry in vault.archived_entries():
+        for name in names(entry.get("name"), entry.get("key"), entry.get("aliases")):
+            seen.setdefault((doc.scope, name), []).append((entry.get("key"), doc.rel))
+    for doc in vault.of("entity"):
+        if not doc.ok:
+            continue
+        others: dict[str, None] = {}
+        for name in sorted(names(doc.get("title"), doc.folder_key, doc.get("aliases"))):
+            hits = seen.setdefault((doc.scope, name), [])
+            # 同じキーが台帳にもあるときは、二重登録のエラーが別に出る
+            others.update(dict.fromkeys(path for key, path in hits if key != doc.folder_key))
+            hits.append((doc.folder_key, doc.rel))
+        issues.extend(
+            Issue(
+                "warning",
+                doc.rel,
+                f"名称か別名が {other} と一致する。同じ対象なら 1 つにまとめ、別の対象なら名称か別名を分ける",
+            )
+            for other in others
+        )
+    return issues
+
+
 def _check_relations(vault: Vault, today: dt.date | None) -> list[Issue]:
     """ファイル間の関係（キー参照）・二重登録・期限切れ・派生文書の同期漏れ."""
     issues: list[Issue] = []
@@ -384,6 +424,8 @@ def _check_relations(vault: Vault, today: dt.date | None) -> list[Issue]:
                         f"introduced の key={key} のエンティティ・台帳エントリが無い",
                     )
                 )
+
+    issues.extend(_check_duplicate_names(vault))
 
     live = {(d.scope, d.folder_key) for d in vault.of("entity")}
     for doc, entry in vault.archived_entries():
