@@ -3,7 +3,7 @@ type: Plan
 status: implementing-in-progress
 steps: # 上から実行順
   01-research-remote-refs: done
-  02-lock-script: todo
+  02-lock-script: done
   03-guides-and-release: todo
   04-adopt-in-this-repo: todo
   99-wrap-up: todo
