@@ -31,7 +31,7 @@
 4. リポジトリルートで lint を実行し、エラーが出ないことを確認する（標準ライブラリのみ。`uv` が無ければ `python` でよい）。
 
    ```bash
-   uv run plans/lint_plans.py plans
+   uv run plans/lint_plans.py
    ```
 
 ## 同梱スクリプト
@@ -39,8 +39,8 @@
 リポジトリルートで実行する。
 
 ```bash
-uv run plans/lint_plans.py plans                          # 整合チェック（エラーは path:line: 形式、非0終了）
-uv run plans/lint_plans.py plans --only {path}...         # 指定したファイルが属するプランの問題だけを出す（pre-commit 向け）
+uv run plans/lint_plans.py                                # 整合チェック（エラーは path:line: 形式、非0終了）
+uv run plans/lint_plans.py --only {path}...               # 指定したファイルが属するプランの問題だけを出す（pre-commit 向け）
 uv run plans/lint_plans.py --examples plans/references    # テンプレート編集時: サンプル自体を検査
 ```
 

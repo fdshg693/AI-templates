@@ -4,12 +4,20 @@ description: core/ 配下に新しい運用テンプレートを作る。最小�
 meta:
   tag: []
   description: MVP・方向性確認・ドッグフード・リファインで進めるテンプレート作成手順
-  version: 1.0.7
+  version: 1.0.9
 ---
 
 # template-create
 
 テンプレートの配置と登録は [core/AGENTS.md](../../../core/AGENTS.md)、完成時の評価は [template-review](../template-review/SKILL.md) の基準に従う。完成目標は評価基準の全項目 A。
+
+キット（`core/kit-<種類>/`。1 種類のリポジトリに要る規約・道具の設定・検査・CI を 1 回で入れるもの）も、同じ 4 段階で作る。違いは次のとおりで、作り方の決まりは [core/AGENTS.md の「キット」](../../../core/AGENTS.md#キット)に従う。
+
+- 方向性の確認では、守らせる規約の表（規約・守らせる方法・違反の見え方・緩めてよいか）と、入れるファイルの持ち主を示す。
+- `guides/` には導入と、導入後の書き換え・更新を書く。`references/` には記入例でなく、導入先のルートに置く実物を置く。
+- 検査は部品（`core/<種類>-checks/`）に置き、キットから `[[includes]]` で参照する。部品の `guides/` には、既にあるリポジトリを合わせる手順を書く。
+- `lint_<snake>.py` は作らず、`core/check_kits.py` の `SCENARIOS` に、規約を破る例をすべて足す。
+- 完了条件の lint のコマンドは、`uv run core/check_kits.py` に置き換える。
 
 ## 着手前にプランを書く
 

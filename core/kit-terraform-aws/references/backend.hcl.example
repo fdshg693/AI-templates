@@ -1,0 +1,5 @@
+# state の置き場所。backend.hcl にコピーして書き換える（backend.hcl は追跡しない）
+bucket       = "example-tfstate"
+key          = "{project-name}/terraform.tfstate"
+region       = "ap-northeast-1"
+use_lockfile = true

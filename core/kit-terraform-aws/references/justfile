@@ -1,0 +1,10 @@
+import '.kit/kit.just'
+
+# 手元の検査。pre-commit と CI は kit-check と check-local を直接呼ぶ
+check: kit-check check-local
+
+# clone した後と、provider を変えた後に実行する
+setup: kit-setup
+
+# このリポジトリだけの検査を足す
+check-local:

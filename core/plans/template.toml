@@ -1,6 +1,6 @@
 # 項目の意味と版の上げ方: core/VERSIONING.md
 schema = 1
-version = "2.1.0"
+version = "2.3.0"
 description = "既存コードに機能を足す前に、実装プランを書き、状態を更新しながら実行し、報告して片付ける。書式・依存関係の検査付き。"
 install_to = "plans"
 sectioned = ["AGENTS.md"]

@@ -1,0 +1,2 @@
+extends:
+  - .kit/lefthook.yml

@@ -5,17 +5,17 @@ aliases:
   - "AcmeNotes"
 scope: "personal"
 status: "researching"
-status_note: "個人の読書メモ用に使えるか見始めたところ"
+status_note: "個人の読書メモ用に使えるか見始めたところ。無料プランの上限を問い合わせ中"
 date: 2026-10-10
-updated_at: 2026-10-10
+updated_at: 2026-10-12
 tags:
   - "メモ"
 evidence_level: "listing"
 score_min: 40
 score_max: 75
 score_summary: "無料プランの上限が個人用途に足りるか未確認。業務での評価は参考にとどめる"
-action_type: "action_required"
-next_action: "無料プランのページ数上限を確かめる"
+action_type: "waiting"
+next_action: "無料プランのページ数上限について運営の回答待ち"
 next_due: 2026-10-25
 ---
 
@@ -33,4 +33,4 @@ next_due: 2026-10-25
 
 ## 4. 結論・所見
 
-- 未判断。無料プランの上限を確かめてから。
+- 未判断。料金ページに無料プランのページ数上限が書かれていないので、運営に問い合わせた（2026-10-12）。回答を見て判断する。

@@ -1,0 +1,7 @@
+# 項目の意味と版の上げ方: core/VERSIONING.md
+schema = 1
+version = "1.0.1"
+description = "（試験的）既にある Terraform のリポジトリか、その中の 1 フォルダに、秘密・整形・構文・provider の lock の検査を足す。今との差分を一覧で見て、1 つずつ合わせられる。"
+install_to = ".kit"
+source = "references"
+after_install = "`just --justfile .kit/kit.just --working-directory . kit-gaps` で差分を見て、templates の core/terraform-checks/guides/adopt.md の手順で合わせる。"
