@@ -2,6 +2,7 @@
 
 - テンプレート本体の編集は [core/AGENTS.md](core/AGENTS.md) に従う。
 - スターターの編集は [starter/AGENTS.md](starter/AGENTS.md) に従う。
+- 利用者から見たテンプレートの動作を変えたら、同じ変更で `usecases/` の記録も直す（記録があるテンプレートだけ）。記録を足すとき、次に改善する所を選ぶときも、[usecases/AGENTS.md](usecases/AGENTS.md) に従う。
 
 ## このフォルダだけを開いたとき
 
