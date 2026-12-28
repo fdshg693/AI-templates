@@ -5,7 +5,7 @@ steps: # 上から実行順
   01-research-remote-refs: done
   02-lock-script: done
   03-guides-and-release: done
-  04-adopt-in-this-repo: paused
+  04-adopt-in-this-repo: done
   99-wrap-up: todo
 ---
 
