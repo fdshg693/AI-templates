@@ -11,6 +11,7 @@
 | プラン実行時             | [guides/plan-execution.md](guides/plan-execution.md)、[guides/progress.md](guides/progress.md)                                                    |
 | 途中で止める・組み替える | [plan-execution.md「途中で止めるとき」](guides/plan-execution.md#途中で止めるとき)、[「組み替えるとき」](guides/plan-execution.md#組み替えるとき) |
 | 終わらせる               | [plan-execution.md「完了後の後片付け」](guides/plan-execution.md#完了後の後片付け最後のステップ)                                                  |
+| 着手を重ねない（任意）   | [guides/plan-lock.md](guides/plan-lock.md)（「導入先固有の運用」にロックを使うと書いてあるときだけ）                                              |
 
 ## 不変条件
 
@@ -27,7 +28,7 @@
 
 プランに従う作業では、初版・作業単位の完了・中断・組み替え・完了・削除のたびにコミットする。**コミットするかどうか**はこのルールが決める。「依頼されたときだけコミットする」という決まりが導入先にあっても、このルールを依頼とみなす。**どうコミットするか**（手順・ラッパー・ブランチ・件名）は導入先の決まりに従う。
 
-- push は含まない。
+- push は含まない（[着手のロック](guides/plan-lock.md#push-の扱い)だけは例外）。
 - 自分の作業に関係ない変更は一緒にコミットしない。
 - 自分の変更と関係ない理由でコミットだけが通らないときは、`paused` にせず進める → [plan-execution.md「コミットだけが通らないとき」](guides/plan-execution.md#コミットだけが通らないとき)
 

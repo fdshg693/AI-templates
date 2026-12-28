@@ -134,7 +134,7 @@ plans/references/
 ```toml
 # pyproject.toml
 [tool.ruff]
-extend-exclude = ["plans/lint_plans.py"]
+extend-exclude = ["plans/lint_plans.py", "plans/plan_lock.py"]
 force-exclude = true
 ```
 
