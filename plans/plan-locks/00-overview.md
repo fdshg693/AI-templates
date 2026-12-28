@@ -1,8 +1,8 @@
 ---
 type: Plan
-status: planning-research
+status: implementing-in-progress
 steps: # 上から実行順
-  01-research-remote-refs: todo
+  01-research-remote-refs: done
   02-lock-script: todo
   03-guides-and-release: todo
   04-adopt-in-this-repo: todo
@@ -19,10 +19,11 @@ steps: # 上から実行順
 - 誰が（端末・ブランチ・エージェント）、いつから着手しているかを、どの端末からも見られるようにする。
 - 前の着手者の進捗が未マージの別ブランチにあるとき、次の着手者が着手時に気づけるようにする。
 - テンプレート `plans` の任意機能にする。使わない導入先の手順は変わらない。
+- `claude-cloud`（Claude Code のクラウド環境）ではロックを取れない。その制限をテンプレートに書き、ロック以外の機能は不都合なく使えるようにする。
 
 ## 実装ステップ
 
-1. [01-research-remote-refs.md](01-research-remote-refs.md) — GitHub と `claude-cloud` で、独自の ref への条件付き push が使えるかを確かめる
+1. [01-research-remote-refs.md](01-research-remote-refs.md) — GitHub で、独自の ref への条件付き push が使えるかを確かめる
 2. [02-lock-script.md](02-lock-script.md) — `plan_lock.py` とテスト
 3. [03-guides-and-release.md](03-guides-and-release.md) — 手順をガイドに足し、版を上げる
 4. [04-adopt-in-this-repo.md](04-adopt-in-this-repo.md) — このリポジトリで有効にし、`just plans` に着手者を出す
@@ -37,6 +38,7 @@ steps: # 上から実行順
 | 単位は 1 プラン。ステップ単位にはしない                                                                                         | 分割後のプランは 1 つのモジュールに収まり、1 つのプランを同時に進める必要が小さいため                                                                                                                                                      |
 | 解放しても ref を消さず、最後のブランチとコミットを残す。消すのはプランを終わらせるとき                                         | 端末ごとに作業ブランチが違い、進捗が未マージのことがあるため                                                                                                                                                                               |
 | 自動では失効させない。経過時間を表示し、奪うのはユーザーの了承後だけ                                                            | 動いている作業を、時間だけで放置とは決められないため                                                                                                                                                                                       |
+| `claude-cloud` ではロックを使わず、制限を明記してほかの機能を使えるようにする（2026-12-28 ユーザー決定）                        | クラウドのプロキシが、ブランチ以外の ref への push を拒否するため（[Step 1](01-research-remote-refs.md#調査結果)）                                                                                                                         |
 
 ## 変更/新規ファイル一覧
 
@@ -58,4 +60,4 @@ steps: # 上から実行順
 
 ## 進め方
 
-- **実行主体**: メインエージェントが `steps` の順に進める。Step 1 の `claude-cloud` での確認はユーザーに頼む。
+- **実行主体**: メインエージェントが `steps` の順に進める。
