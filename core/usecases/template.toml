@@ -1,6 +1,6 @@
 # 項目の意味と版の上げ方: core/VERSIONING.md
 schema = 1
-version = "1.0.0"
+version = "2.0.0"
 description = "（試験的）アプリ・CLI・テンプレートなど利用者がいるものについて、ユースケースごとの重要度と今の対応度を記録し、次に改善する所を選ぶ。一覧の生成と検査付き。"
 install_to = "usecases"
 sectioned = ["AGENTS.md"]

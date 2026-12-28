@@ -7,7 +7,7 @@ steps: # 上から実行順
   03-dogfood-templates: done
   04-build-core: done
   05-trial-external: done
-  06-reflect-feedback: todo
+  06-reflect-feedback: in-progress
   99-wrap-up: todo
 ---
 
@@ -58,6 +58,7 @@ steps: # 上から実行順
 - `AGENTS.md`・`README.md`（ルート） — `usecases/` への導線
 - アンブレラの `maintenance/docs/repo-layout.md` — `templates/` の説明に `usecases/` を足す
 - `core/knowledge-vault/` とそのスターター（Step 3 で 1.1.0 にした）
+- アンブレラの `.prettierignore` — 記録と見本を整形から外す（Step 6）
 
 コミットしないもの: `temp/usecases-mvp/`・`temp/usecases-dogfood/`
 

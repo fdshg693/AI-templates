@@ -211,6 +211,27 @@ class OverviewTests(UsecasesCase):
             self.assertNotIn(name, candidates)
         self.assertIn("| 高 | 1 | 1 | 1 | 1 | 1 |", self.overview())
 
+    def test_reasons_of_candidates_are_listed_once_below_the_table(self):
+        low = "| r1 | 高 | `一部` | 動作: 試した | 手間 |\n| r2 | 高 | `未対応` | 動作: 試した | 無い |\n"
+        self.lint(
+            target(
+                case("探す", rows=low, reason="重要度の理由: 毎日使う。\n困ると止まる。\n\n"),
+                case("消す", reason="重要度の理由: 候補が無い節。\n\n"),
+            )
+        )
+        reasons = self.overview().split("### 候補の重要度の理由")[1]
+        self.assertEqual(reasons.strip(), "- booking「探す」: 毎日使う。 困ると止まる。")
+
+    def test_changed_reason_is_stale(self):
+        rows = GOOD.replace("`十分`", "`一部`").replace("なし", "手間")
+        self.lint(target(case(rows=rows)))
+        self.write("booking.md", target(case(rows=rows, reason="重要度の理由: まれ。\n\n")))
+        self.assertEqual(self.run_main()[0], 1)
+
+    def test_no_candidates_means_no_reasons(self):
+        self.lint(target())
+        self.assertNotIn("候補の重要度の理由", self.overview())
+
     def test_write_refuses_when_a_record_is_broken(self):
         self.lint(target())
         before = self.overview()

@@ -60,6 +60,7 @@ HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 INLINE_CODE = re.compile(r"`[^`]*`")
 CELL_BORDER = re.compile(r"(?<!\\)\|")
 SEPARATOR = re.compile(r"^:?-+:?$")
+REASON_LINE = re.compile(rf"^{REASON}[:：]\s*(\S.*)$")
 EVIDENCE_FORMAT = re.compile(rf"^({'|'.join(EVIDENCE)})[:：]\s*\S")
 DATE = re.compile(r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b|\d{4}\s*年\s*\d{1,2}\s*月")
 
@@ -78,6 +79,7 @@ class Row:
 class UseCase:
     title: str
     line: int
+    reason: str = ""
     rows: list = field(default_factory=list)
 
 
@@ -128,6 +130,21 @@ def tables_in(lines):
     return tables
 
 
+def reasons_in(lines):
+    """Texts of the `重要度の理由:` paragraphs. Wrapped lines are joined."""
+    reasons = []
+    previous = None  # last line of the paragraph being read
+    for i, line in lines:
+        match = REASON_LINE.match(line)
+        if match:
+            reasons.append(match[1].strip())
+            previous = i
+        elif previous == i - 1 and line.strip() and split_cells(line) is None:
+            reasons[-1] += " " + line.strip()
+            previous = i
+    return reasons
+
+
 def comparable(text):
     """[(line_no, content)] without what a formatter may change: padding, separators, blank lines."""
     result = []
@@ -166,20 +183,31 @@ def render_overview(targets):
             ),
         ]
         candidates += [
-            (target.name, case.title.replace("|", "\\|"), row.pattern, row.support, row.missing)
+            (target.name, case, row)
             for case, row in rows
             if row.importance == IMPORTANCE[0] and row.support in CANDIDATES
         ]
-    candidates.sort(key=lambda item: CANDIDATES.index(item[3]))
+    candidates.sort(key=lambda item: CANDIDATES.index(item[2].support))
     blocks += [
         "## 改善の候補",
         "重要度が `高` で、対応度が `十分` でも `対象外` でもない行。`未対応`、`一部`、`未確認` の順に並べる。"
-        "`未確認` は、直す前にまず確かめる。並び順は目安で、頻度と困り方は対象のファイルで読む。",
+        "`未確認` は、直す前にまず確かめる。並び順は目安で、頻度と困り方は、表の下の `重要度の理由` で比べる。",
     ]
     if candidates:
         header = ["対象", "ユースケース", "パターン", "対応度", "足りないこと"]
-        rows = [[*item[:3], f"`{item[3]}`", item[4]] for item in candidates]
+        rows = [
+            [name, case.title.replace("|", "\\|"), row.pattern, f"`{row.support}`", row.missing]
+            for name, case, row in candidates
+        ]
         blocks.append(render_table(header, rows))
+        # 表の列にすると、同じユースケースの行ごとに同じ文が繰り返される。
+        reasons = {(name, case.title): case.reason for name, case, _ in candidates}
+        blocks += [
+            f"### 候補の{REASON}",
+            "\n".join(
+                f"- {name}「{title}」: {reason}" for (name, title), reason in reasons.items()
+            ),
+        ]
     else:
         blocks.append("今は無い。")
     return "\n\n".join(blocks) + "\n"
@@ -258,9 +286,11 @@ class Linter:
             self.error(path, "ユースケースの節が無い")
 
     def check_case(self, path, case, lines):
-        reasons = [t for _, t in lines if re.match(rf"^{REASON}[:：]\s*\S", t)]
+        reasons = reasons_in(lines)
         if len(reasons) != 1:
             self.error(path, f"'{REASON}: …' の行を 1 つ書く（現在: {len(reasons)}）", case.line)
+        else:
+            case.reason = reasons[0]
         tables = tables_in(lines)
         if not tables:
             self.error(path, "パターンの表が無い", case.line)
