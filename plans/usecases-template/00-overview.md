@@ -4,7 +4,7 @@ status: implementing-in-progress
 steps: # 上から実行順
   01-mvp: done
   02-confirm-direction: done
-  03-dogfood-templates: todo
+  03-dogfood-templates: done
   04-build-core: todo
   05-trial-external: todo
   06-reflect-feedback: todo
@@ -57,7 +57,7 @@ steps: # 上から実行順
 - `core/README.md` — 選び方ガイド
 - `AGENTS.md`・`README.md`（ルート） — `usecases/` への導線
 - アンブレラの `maintenance/docs/repo-layout.md` — `templates/` の説明に `usecases/` を足す
-- Step 3 で直すテンプレート 1 つと、そのスターター（あれば）
+- `core/knowledge-vault/` とそのスターター（Step 3 で 1.1.0 にした）
 
 コミットしないもの: `temp/usecases-mvp/`・`temp/usecases-dogfood/`
 
